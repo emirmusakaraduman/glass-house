@@ -10,7 +10,7 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  font-family: 'Hanken Grotesk', Arial, sans-serif;
   color: var(--ink);
 }
 
@@ -30,6 +30,8 @@ section.statement { background: var(--cyan); color: var(--night); justify-conten
 h1 { font-size: 120px; font-weight: 800; line-height: 1.02; letter-spacing: -2px; }
 h2 { font-size: 72px; font-weight: 800; line-height: 1.08; letter-spacing: -1px; }
 h3 { font-size: 44px; font-weight: 700; line-height: 1.15; }
+/* Same split as the app: headings and big figures in Albert Sans, everything else in Hanken Grotesk. */
+h1, h2, h3, .big, .point .label, .step .t { font-family: 'Albert Sans', Arial, sans-serif; }
 
 .eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--cyan); }
 .lede { font-size: 44px; line-height: 1.3; color: var(--muted); }
