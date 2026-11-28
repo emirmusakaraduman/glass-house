@@ -73,7 +73,7 @@ export const CAR_LINES: Stroke[] = [
     note: "car body silhouette, nose to tail (traced to hug the photo: hood and roof sit on the paint, not above it)",
   },
   { d: "M458 441 Q480 452 507 455 L596 461 M640 452 L716 443", note: "car underside and sill" },
-  { d: "M548 372 L585 360 L640 355 L650 380 L600 382 Z M655 358 L690 360 L707 372 L700 378 L660 380 Z", note: "window line: windshield and side window" },
+  { d: "M548 380 L587 361 Q615 355 650 356 L653 381 Q600 378 548 380 Z M655 358 L690 360 L707 372 L700 378 L660 380 Z", note: "window line: windshield and side window" },
 ];
 export const CAR_WHEELS = [
   { cx: 617, cy: 435, rx: 20, ry: 32, note: "front wheel" },
