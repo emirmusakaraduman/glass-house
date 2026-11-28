@@ -61,7 +61,8 @@
   --radius-card: 20px;
   --radius-inner: 12px;
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  /* --font-body and --font-display are set on <html> by next/font in app/layout.tsx. */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }
 
 /*
@@ -213,18 +214,30 @@ body::before {
 @layer components {
 /* ---------------------------------------------------------------- type */
 
+/* Headings use Albert Sans (--font-display); body, labels, buttons, tables and numbers stay in
+   Hanken Grotesk (--font-sans). h1 to h4 pick the display font up here, so card titles that only
+   use font-bold get it too. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
 .display {
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.04;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
 }
 
 .title {
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-/* Small data labels. Plus Jakarta Sans has no width axis, so "dense" is a weight and tracking change. */
+/* Small data labels. Hanken Grotesk has no width axis, so "dense" is a weight and tracking change. */
 .dense {
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -370,6 +383,12 @@ select option {
   line-height: 40px !important;
   white-space: nowrap;
   flex-shrink: 0;
+}
+/* Header wallet button: a little narrower on phones so logo, wallet and menu fit in 375px. */
+@media (max-width: 420px) {
+  .wallet-adapter-dropdown .wallet-adapter-button {
+    padding: 0 14px !important;
+  }
 }
 .wallet-adapter-button-trigger {
   color: var(--color-ink) !important;
@@ -744,6 +763,13 @@ select option {
 .ghh-run {
   position: relative;
 }
+/* The car slides in from 8% to the right; on phones that briefly widens the page (horizontal scroll).
+   Clip it there only, so the desktop glow can still bleed past the box. */
+@media (max-width: 640px) {
+  .ghh-run {
+    overflow-x: clip;
+  }
+}
 .ghh-stage {
   position: relative;
   width: 100%;
@@ -1096,7 +1122,7 @@ svg.ghh-layer {
 }
 .ghh-dollar {
   fill: var(--color-accent);
-  font-family: var(--font-jakarta), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: 16px;
   font-weight: 800;
 }

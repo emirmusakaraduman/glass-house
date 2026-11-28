@@ -25,7 +25,7 @@ export const TOOLTIP_STYLE: { contentStyle: CSSProperties; labelStyle: CSSProper
     borderRadius: 12,
     boxShadow: "0 16px 40px -12px rgb(0 0 0 / 0.35)",
     backdropFilter: "blur(16px)",
-    fontFamily: "var(--font-jakarta)",
+    fontFamily: "var(--font-body)",
     color: "var(--color-ink)",
   },
   labelStyle: { color: "var(--color-muted)", marginBottom: 4 },
