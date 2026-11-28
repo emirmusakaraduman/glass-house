@@ -35,12 +35,12 @@
 |  |  |
 |---|---|
 | **Live demo** | https://glasshouse0.netlify.app (reads the devnet program) |
-| **Demo video** (under 3 min) | link added at submission |
+| **Demo video** (under 3 min) | [Watch on YouTube](https://youtu.be/jzNA6w_HCBY) |
 | **Program (Solana devnet)** | [`HLKhCx1dFCCH3oTaaQEBEXZ5PShftueTFTEmKVZFyrP2`](https://explorer.solana.com/address/HLKhCx1dFCCH3oTaaQEBEXZ5PShftueTFTEmKVZFyrP2?cluster=devnet) |
 | **Hackathon** | Dev3pack Global, 27–29 November 2026 |
 | **Status** | Prototype on devnet with mock USDC. Not audited. Do not use with real funds. |
 
-![GlassHouse landing page](docs/screenshots/00-landing.png)
+[![GlassHouse landing page, click to watch the demo video](docs/screenshots/00-landing.png)](https://youtu.be/jzNA6w_HCBY)
 
 ---
 
