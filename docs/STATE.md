@@ -86,7 +86,7 @@ ilgili Pool PDA'sıdır (LoanEscrow/CollateralEscrow için de Pool imzalar).
 | paid_installments, missed_installments | u16 | |
 | next_due | i64 | |
 | status | enum LoanStatus | aşağıda |
-| doc_hash, asset_ref_hash | [u8; 32] | tuzlu hash; kişisel veri yok |
+| doc_hash, asset_ref_hash | [u8; 32] | tuzlu hash; kimlik verisi yok |
 | value_band | u64 | ev 50k, araç 5k bant |
 | region_code | u16 | şehir düzeyi |
 | income_ok, currency_ok | bool | **EK**: `approve_loan` uyum bayrakları (P7) |

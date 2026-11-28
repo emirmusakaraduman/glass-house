@@ -36,7 +36,7 @@ Other addresses (mock USDC mint, pools, vaults): [`deployments/devnet.json`](../
 
 GlassHouse is a Solana credit protocol that lets people who earn in USDC borrow against a home or
 a vehicle, funded by verified investors, with every loan's performance visible on-chain and no
-personal data on-chain. Rules that usually live in a bank's back office, such as the minimum down
+identity data on-chain (wallets and amounts are public and pseudonymous). Rules that usually live in a bank's back office, such as the minimum down
 payment, the loan-to-value cap, the liquidity buffer, the lending brakes and the order in which
 losses are absorbed, are enforced by the program, and the platform's own first-loss vault takes
 losses before investors do.
@@ -66,9 +66,10 @@ hash goes on-chain.
 
 For homes in Panama City the route calls Firecrawl's scrape endpoint on one page of Panama Equity
 (panamaequity.com/property-city/panama-city/), with a JSON schema for listings and a prompt that
-forbids inventing any. We checked the site first: its robots.txt allows that page and the listing
-pages and asks for a 10-second crawl delay, and it publishes no terms of use (the privacy policy
-has nothing against automated access). The route keeps only items whose link really appears on the
+forbids inventing any. The source was selected manually after reviewing its terms: its robots.txt
+allows that page and the listing pages and asks for a 10-second crawl delay, and it publishes no
+terms of use (the privacy policy has nothing against automated access). The code does not read
+robots.txt itself; it applies the limits listed below. The route keeps only items whose link really appears on the
 scraped page, drops rentals, and reads Panama price formats such as "$ 95,000", "B/. 95.000" and
 "US$95k" (covered by `npm run check:prices`).
 
@@ -85,6 +86,11 @@ Cars stay on sample data. Automarket's site allows it, but its stock page took a
 scrape, more than our 8-second budget under Netlify's 10-second limit. We don't use Encuentra24 or
 Compreoalquile, whose terms forbid automated access (Encuentra24 section 11; Compreoalquile section
 1.5.1), or Champion Motors, whose terms forbid automated extraction for republishing.
+
+## AI use
+
+This project was built with AI coding assistants (Claude Code). Every line was reviewed by the
+team, and we can explain and demo all of it.
 
 ## Links
 
