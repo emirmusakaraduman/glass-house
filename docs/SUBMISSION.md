@@ -95,6 +95,6 @@ team, and we can explain and demo all of it.
 ## Links
 
 - Repository: https://github.com/emirmusakaraduman/glass-house
-- Demo video (under 3 minutes): **[CONFIRM]**
+- Demo video (under 3 minutes): https://youtu.be/jzNA6w_HCBY
 - Live app: https://glasshouse0.netlify.app
 - License: MIT
