@@ -228,10 +228,11 @@ export default function InvestPage() {
 
 // -------------------------------------------------------------------------- KPIs
 
-function change24m(points: SharePricePoint[], now = Date.now()) {
-  const from = points.find((p) => p.at >= now - 730 * DAY) ?? points[0];
+/** Share price change from the first recorded point to the latest; null until there are two points. */
+function changeSinceLaunch(points: SharePricePoint[]) {
+  const first = points[0];
   const last = points.at(-1);
-  return from && last ? last.price / from.price - 1 : null;
+  return points.length >= 2 && first && last ? last.price / first.price - 1 : null;
 }
 
 function Kpis({
@@ -256,7 +257,7 @@ function Kpis({
   const totalNav = metrics.house.seniorNav + metrics.vehicle.seniorNav;
   const active = metrics.house.loansActive + metrics.vehicle.loansActive;
   const late = metrics.house.loansLate + metrics.house.loansDefaulted + metrics.vehicle.loansLate + metrics.vehicle.loansDefaulted;
-  const growth = change24m(data.history.house);
+  const growth = changeSinceLaunch(data.history.house);
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -264,20 +265,20 @@ function Kpis({
         label="Total pool value"
         value={usd(totalNav, { compact: true })}
         hint="Senior NAV, home + car"
-        aside={<MiniSparkline values={houseSeries} label="Home pool share price, last 24 months" />}
+        aside={<MiniSparkline values={houseSeries} label="Home pool share price since launch" />}
       />
       <KpiCard
         label="Active loans"
         value={num(active)}
         hint={late > 0 ? `${late} late or defaulted` : "None late or defaulted"}
-        aside={<MiniSparkline values={carSeries} tone="car" label="Car pool share price, last 24 months" />}
+        aside={<MiniSparkline values={carSeries} tone="car" label="Car pool share price since launch" />}
       />
       <KpiCard
         label="Share price, home pool"
         value={metrics.house.sharePrice.toFixed(4)}
         tone={growth !== null && growth < 0 ? "bad" : undefined}
-        hint={growth !== null ? `${growth >= 0 ? "+" : ""}${pct(growth, 2)} in 24 months` : undefined}
-        aside={<MiniSparkline values={houseSeries} label="Home pool share price, last 24 months" />}
+        hint={growth !== null ? `${growth >= 0 ? "+" : ""}${pct(growth, 2)} since launch` : undefined}
+        aside={<MiniSparkline values={houseSeries} label="Home pool share price since launch" />}
       />
       <KpiCard
         label="Target yield, gross"
@@ -288,7 +289,7 @@ function Kpis({
           </span>
         }
         hint="Estimate, not a promise"
-        aside={<MiniSparkline values={carSeries} tone="car" label="Car pool share price, last 24 months" />}
+        aside={<MiniSparkline values={carSeries} tone="car" label="Car pool share price since launch" />}
       />
     </div>
   );
