@@ -3,7 +3,9 @@
 import { RotateCcw } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import heroImage from "../../../public/hero/glasshouse-hero.png";
+import heroNight from "../../../public/hero/glasshouse-hero.png";
+import heroDay from "../../../public/hero/glasshouse-hero-day.png";
+import { useTheme } from "../providers/ThemeProvider";
 import { cx } from "../ui";
 import { GlassHouseLineArt } from "./GlassHouseLineArt";
 import * as G from "./heroGeometry";
@@ -170,6 +172,8 @@ function Capsule() {
 }
 
 function Stage({ onError }: { onError: () => void }) {
+  // Night photo on the dark theme, the daytime version of the same scene on the light theme.
+  const heroImage = useTheme().theme === "light" ? heroDay : heroNight;
   const flare = (x: number, y: number) => ({ left: pct(x, G.PHOTO_W), top: pct(y, G.PHOTO_H) });
   return (
     <div className="ghh-stage" role="img" aria-label={LABEL}>
@@ -258,6 +262,20 @@ export function GlassHouseHero({ className, children }: { className?: string; ch
   const [run, setRun] = useState(0);
   const [paused, setPaused] = useState(false);
   const [failed, setFailed] = useState(false);
+
+  // Switching to the light theme swaps in the daytime photo and plays the animation once more. Changes in
+  // the first moments after load are the theme provider catching up with the saved choice, not a switch.
+  const theme = useTheme().theme;
+  const prevTheme = useRef(theme);
+  const bornAt = useRef(0);
+  useEffect(() => {
+    bornAt.current = Date.now();
+  }, []);
+  useEffect(() => {
+    if (prevTheme.current === theme) return;
+    prevTheme.current = theme;
+    if (theme === "light" && Date.now() - bornAt.current > 1200) setRun((n) => n + 1);
+  }, [theme]);
 
   // Idle loops wait while the hero is off-screen or the tab is hidden.
   useEffect(() => {

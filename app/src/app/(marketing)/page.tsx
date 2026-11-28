@@ -283,8 +283,7 @@ function HeroVisual() {
   ];
 
   return (
-    <>
-    <figure data-theme="dark" className="hero-night logo-dark-only relative mx-auto mt-6 w-full max-w-[720px] lg:mt-0">
+    <figure className="relative mx-auto mt-6 w-full max-w-[720px] lg:mt-0">
       <GlassHouseHero>
         {/* Below lg: one row of three compact chips under the picture. lg and up: floating around it. */}
         <ul role="list" className="mt-5 grid grid-cols-3 gap-2 lg:mt-0 lg:block">
@@ -309,10 +308,5 @@ function HeroVisual() {
       </GlassHouseHero>
       <figcaption className="sr-only">Pool rules shown next to the picture come from the program parameters.</figcaption>
     </figure>
-    {/* Light theme: the daytime picture, chips included (a still image, no animation). */}
-    <figure className="hero-ivory logo-light-only relative mx-auto mt-6 w-full max-w-[720px] lg:mt-0">
-      <Image src="/hero/glasshouse-hero-ivory.png" alt="A glass house with a dark car in front. Labels: fixed rate on home loans, minimum down payment, built on Solana." width={980} height={620} priority sizes="(min-width: 1024px) 720px, 100vw" className="h-auto w-full" />
-    </figure>
-    </>
   );
 }
