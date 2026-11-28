@@ -1,62 +1,65 @@
 @import "tailwindcss";
 
 /*
-  GlassHouse visual system (dark glass, cyan accent)
-  - Navy night (#0B1120) with soft cyan and deep-blue glows; the product is a lit glass house.
-  - Surfaces are glass: #131C31 at 70% with blur, 1px white/10 edge, a thin highlight on top;
-    hover turns the edge cyan.
-  - Cyan (#00D2FF) carries structure: icons, active tabs and menu items, links, focus, glows,
-    the home-pool chart series and gradient headlines.
-  - Gold (#F59E0B) is only for the one main action on a screen (and at most one key figure),
-    always with navy text. Never in charts.
-  - Charts: home pool cyan, car pool indigo (#818CF8).
-  - Loan health: ok green, warn orange (always with an AlertTriangle), bad rose.
-  - Token names (ink, muted, steel, frost, night) are kept so every screen picks up the palette:
-      ink = primary text, muted = secondary text, steel = cyan accent (links, edges),
-      frost = page background, night = solid surface.
-  - Contrast on a glass card: ink 16.0:1, muted 6.4:1, cyan 9.8:1, indigo 5.9:1, ok 9.1:1,
-    warn 7.8:1 (6.7:1 on its 10% tint), bad-fg 5.5:1 or more on bad tints. Navy on gold 8.8:1
-    (11.3:1 on hover). Rose #F43F5E is 4.2:1 on its own tint, so red text uses bad-fg (#FB7185);
-    #F43F5E stays for borders, fills, dots and the loss hatch.
+  GlassHouse visual system, dark mode: the "dusk" palette
+  Palette: Mist #E9E6E7, Umber #5E5653, Slate #7B7F8A, Taupe #AB978C, Dusk #6B7C98.
+  - Page #171413 (warm near-black). Glass surfaces #221E1C at 70% with blur, 1px mist/10 edge,
+    a thin highlight on top; hover turns the edge dusk (#6B7C98 at 55%).
+  - Dusk #6B7C98 (accent) is for fills, tints, edges, glows and the focus ring only. It is 4.3:1 on
+    the page, so it never carries small text; text, links and icons use light dusk #A9BADA
+    (steel / accent-ink, 9.4:1 on the page, 8.4:1 on glass). Selected chips: mist on deep dusk
+    #4A5A75 (5.6:1).
+  - Taupe #AB978C is the one main action on a screen (gold token) with #171413 text: 6.6:1, 8.9:1 on
+    the #C2B1A7 hover. Also the one key figure (taupe to #CDBFB5 gradient). Never in charts.
+  - Charts: home pool #8A9DC0, car pool #CDBFB5.
+  - Text on the page / on glass: ink #E9E6E7 14.8:1 / 13.3:1, muted #A2A3AB 7.3:1 / 6.6:1.
+  - Loan health: ok #8DBF9A 8.8:1, warn #D9A066 8.0:1 (always with an AlertTriangle), red text
+    bad-fg #E8908B 7.7:1; bad #D9726E (5.7:1) for borders, fills, dots and the loss hatch.
+    Soft badge backgrounds are the same colors at 12%.
+  - The /stress collapse effects (fire, cracks, vignette) stay vivid red on purpose.
+  - Light mode has its own values under [data-theme="light"] and is not affected by this palette.
+  - Token names (ink, muted, steel, frost, night, gold) are kept so every screen picks up the palette:
+      ink = primary text, muted = secondary text, steel = accent text (links, edges),
+      frost = page background, night = solid surface, gold = main action.
 */
 
 @theme {
-  --color-frost: #0b1120;
-  --color-night: #131c31;
-  --color-surface: #131c31;
-  --color-ink: #f1f5f9;
-  --color-muted: rgb(203 213 225 / 0.7);
-  --color-steel: #00d2ff;
-  --color-steel-soft: #94a3b8;
+  --color-frost: #171413;
+  --color-night: #221e1c;
+  --color-surface: #221e1c;
+  --color-ink: #e9e6e7;
+  --color-muted: #a2a3ab;
+  --color-steel: #a9bada;
+  --color-steel-soft: #7b7f8a;
 
-  --color-accent: #00d2ff;
-  --color-accent-light: #7de6ff;
-  --color-accent-deep: #0094b8;
-  --color-accent-pale: #e0f7ff;
-  --color-gold: #f59e0b;
-  --color-gold-hover: #fbbf24;
-  --color-indigo: #818cf8;
+  --color-accent: #6b7c98;
+  --color-accent-light: #a9bada;
+  --color-accent-deep: #4a5a75;
+  --color-accent-pale: #dce3ef;
+  --color-gold: #ab978c;
+  --color-gold-hover: #c2b1a7;
+  --color-indigo: #cdbfb5;
 
-  --color-ok: #34d399;
-  --color-warn: #fb923c;
-  --color-bad: #f43f5e;
-  --color-bad-fg: #fb7185;
+  --color-ok: #8dbf9a;
+  --color-warn: #d9a066;
+  --color-bad: #d9726e;
+  --color-bad-fg: #e8908b;
 
-  /* Semantic tokens added for light mode. Dark values are the colors used before. */
-  --color-haze: #ffffff; /* overlays: bg-haze/[0.04], border-haze/10 (white in dark, slate in light) */
-  --color-line: rgb(255 255 255 / 0.1); /* card and input edges */
-  --color-line-hover: rgb(0 210 255 / 0.4);
-  --color-surface-2: rgb(255 255 255 / 0.05); /* inner boxes, inputs */
-  --color-accent-ink: #00d2ff; /* cyan text, icons, links, active menu items */
-  --color-gold-ink: #0b1120; /* text on gold, both themes */
-  --color-ok-soft: rgb(52 211 153 / 0.1);
-  --color-warn-soft: rgb(251 146 60 / 0.1);
-  --color-bad-soft: rgb(244 63 94 / 0.1);
-  --color-chart-home: #00d2ff;
-  --color-chart-car: #818cf8;
-  --color-chart-grid: rgb(255 255 255 / 0.06);
-  --color-liquid-top: #7de6ff; /* stress tanks */
-  --color-liquid-bottom: #0094b8;
+  /* Semantic tokens (light values live under [data-theme="light"]). */
+  --color-haze: #e9e6e7; /* overlays: bg-haze/[0.04], border-haze/10 (mist in dark, slate in light) */
+  --color-line: rgb(233 230 231 / 0.1); /* card and input edges */
+  --color-line-hover: rgb(107 124 152 / 0.55);
+  --color-surface-2: rgb(233 230 231 / 0.05); /* inner boxes, inputs */
+  --color-accent-ink: #a9bada; /* accent text, icons, links, active menu items */
+  --color-gold-ink: #171413; /* text on the main (gold token) button */
+  --color-ok-soft: rgb(141 191 154 / 0.12);
+  --color-warn-soft: rgb(217 160 102 / 0.12);
+  --color-bad-soft: rgb(217 114 110 / 0.12);
+  --color-chart-home: #8a9dc0;
+  --color-chart-car: #cdbfb5;
+  --color-chart-grid: rgb(233 230 231 / 0.06);
+  --color-liquid-top: #a9bada; /* stress tanks */
+  --color-liquid-bottom: #4a5a75;
 
   --radius-card: 20px;
   --radius-inner: 12px;
@@ -70,24 +73,32 @@
 */
 :root,
 [data-theme="dark"] {
-  --haze-rgb: 255 255 255;
-  --glass-rgb: 19 28 49;
-  --frost-rgb: 11 17 32;
-  /* Multiplies every cyan glow and tint: full in dark, softened in light. */
-  --glow: 1;
+  --haze-rgb: 233 230 231;
+  --glass-rgb: 34 30 28;
+  --frost-rgb: 23 20 19;
+  /* Channels for glows and tints written as rgb(var(--x-rgb) / a). */
+  --accent-rgb: 107 124 152;
+  --accent-light-rgb: 169 186 218;
+  --gold-rgb: 171 151 140;
+  --ok-rgb: 141 191 154;
+  --warn-rgb: 217 160 102;
+  --bad-rgb: 217 114 110;
+  --indigo-rgb: 205 191 181;
+  /* Multiplies every accent glow and tint. */
+  --glow: 0.7;
   --shadow-card: 0 0 #0000;
   /* Loss stacks (LossStack, GlassStack3D) */
-  --stack-face: linear-gradient(135deg, rgb(125 230 255 / 0.16), rgb(0 210 255 / 0.06));
-  --stack-fill: linear-gradient(90deg, rgb(0 210 255 / 0.38), rgb(125 230 255 / 0.22));
-  --stack-layer: linear-gradient(90deg, rgb(0 210 255 / 0.3), rgb(125 230 255 / 0.16));
-  --stack-senior: linear-gradient(90deg, rgb(0 210 255 / 0.55), rgb(125 230 255 / 0.35));
-  --stack-edge-strong: rgb(125 230 255 / 0.6);
-  --stack-edge: rgb(125 230 255 / 0.55);
-  --stack-edge-soft: rgb(125 230 255 / 0.3);
+  --stack-face: linear-gradient(135deg, rgb(169 186 218 / 0.16), rgb(107 124 152 / 0.06));
+  --stack-fill: linear-gradient(90deg, rgb(107 124 152 / 0.38), rgb(169 186 218 / 0.22));
+  --stack-layer: linear-gradient(90deg, rgb(107 124 152 / 0.3), rgb(169 186 218 / 0.16));
+  --stack-senior: linear-gradient(90deg, rgb(107 124 152 / 0.55), rgb(169 186 218 / 0.35));
+  --stack-edge-strong: rgb(169 186 218 / 0.6);
+  --stack-edge: rgb(169 186 218 / 0.55);
+  --stack-edge-soft: rgb(169 186 218 / 0.3);
   /* Brand mark: the glowing glass mark on dark, the solid deep-cyan mark on light */
   --logo-glass: block;
   --logo-solid: none;
-  --logo-solid-color: #00d2ff;
+  --logo-solid-color: #a9bada;
   /* /stress collapse vignette */
   --vignette-rgb: 244 63 94;
   --vignette-pulse: 0.35;
@@ -95,38 +106,54 @@
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-frost: #0b1120;
-  --color-night: #131c31;
-  --color-surface: #131c31;
-  --color-ink: #f1f5f9;
-  --color-muted: rgb(203 213 225 / 0.7);
-  --color-steel: #00d2ff;
-  --color-steel-soft: #94a3b8;
-  --color-accent-light: #7de6ff;
-  --color-accent-deep: #0094b8;
-  --color-accent-pale: #e0f7ff;
-  --color-indigo: #818cf8;
-  --color-ok: #34d399;
-  --color-warn: #fb923c;
-  --color-bad: #f43f5e;
-  --color-bad-fg: #fb7185;
-  --color-haze: #ffffff;
-  --color-line: rgb(255 255 255 / 0.1);
-  --color-line-hover: rgb(0 210 255 / 0.4);
-  --color-surface-2: rgb(255 255 255 / 0.05);
-  --color-accent-ink: #00d2ff;
-  --color-ok-soft: rgb(52 211 153 / 0.1);
-  --color-warn-soft: rgb(251 146 60 / 0.1);
-  --color-bad-soft: rgb(244 63 94 / 0.1);
-  --color-chart-home: #00d2ff;
-  --color-chart-car: #818cf8;
-  --color-chart-grid: rgb(255 255 255 / 0.06);
-  --color-liquid-top: #7de6ff;
-  --color-liquid-bottom: #0094b8;
+  --color-frost: #171413;
+  --color-night: #221e1c;
+  --color-surface: #221e1c;
+  --color-ink: #e9e6e7;
+  --color-muted: #a2a3ab;
+  --color-steel: #a9bada;
+  --color-steel-soft: #7b7f8a;
+  --color-accent: #6b7c98;
+  --color-accent-light: #a9bada;
+  --color-accent-deep: #4a5a75;
+  --color-accent-pale: #dce3ef;
+  --color-gold: #ab978c;
+  --color-gold-hover: #c2b1a7;
+  --color-gold-ink: #171413;
+  --color-indigo: #cdbfb5;
+  --color-ok: #8dbf9a;
+  --color-warn: #d9a066;
+  --color-bad: #d9726e;
+  --color-bad-fg: #e8908b;
+  --color-haze: #e9e6e7;
+  --color-line: rgb(233 230 231 / 0.1);
+  --color-line-hover: rgb(107 124 152 / 0.55);
+  --color-surface-2: rgb(233 230 231 / 0.05);
+  --color-accent-ink: #a9bada;
+  --color-ok-soft: rgb(141 191 154 / 0.12);
+  --color-warn-soft: rgb(217 160 102 / 0.12);
+  --color-bad-soft: rgb(217 114 110 / 0.12);
+  --color-chart-home: #8a9dc0;
+  --color-chart-car: #cdbfb5;
+  --color-chart-grid: rgb(233 230 231 / 0.06);
+  --color-liquid-top: #a9bada;
+  --color-liquid-bottom: #4a5a75;
   color: var(--color-ink);
 }
 [data-theme="light"] {
   color-scheme: light;
+  /* Light mode is unchanged by the dusk palette: these were inherited from @theme before. */
+  --color-accent: #00d2ff;
+  --color-gold: #f59e0b;
+  --color-gold-hover: #fbbf24;
+  --color-gold-ink: #0b1120;
+  --accent-rgb: 0 210 255;
+  --accent-light-rgb: 125 230 255;
+  --gold-rgb: 245 158 11;
+  --ok-rgb: 52 211 153;
+  --warn-rgb: 251 146 60;
+  --bad-rgb: 248 113 113;
+  --indigo-rgb: 129 140 248;
   --haze-rgb: 15 23 42;
   --glass-rgb: 255 255 255;
   --frost-rgb: 245 248 252;
@@ -141,7 +168,7 @@
   --stack-edge-soft: rgb(8 145 178 / 0.55);
   --logo-glass: none;
   --logo-solid: block;
-  --logo-solid-color: #0e7490;
+  --logo-solid-color: #4a5a75;
   --vignette-rgb: 248 113 113;
   --vignette-pulse: 0.18;
   --vignette-rest: 0.08;
@@ -198,15 +225,15 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60rem 32rem at 50% -12rem, rgb(0 210 255 / calc(0.13 * var(--glow))), transparent 70%),
-    radial-gradient(40rem 30rem at -8rem 8rem, rgb(30 64 175 / 0.22), transparent 70%),
-    radial-gradient(42rem 32rem at calc(100% + 8rem) 30%, rgb(0 210 255 / calc(0.07 * var(--glow))), transparent 70%),
-    radial-gradient(50rem 30rem at 70% calc(100% + 10rem), rgb(37 99 235 / 0.1), transparent 70%);
+    radial-gradient(60rem 32rem at 50% -12rem, rgb(var(--accent-rgb) / calc(0.2 * var(--glow))), transparent 70%),
+    radial-gradient(40rem 30rem at -8rem 8rem, rgb(var(--accent-rgb) / 0.12), transparent 70%),
+    radial-gradient(42rem 32rem at calc(100% + 8rem) 30%, rgb(var(--gold-rgb) / 0.06), transparent 70%),
+    radial-gradient(50rem 30rem at 70% calc(100% + 10rem), rgb(var(--accent-rgb) / 0.08), transparent 70%);
 }
 
 ::selection {
-  background: rgb(0 210 255 / calc(0.35 * var(--glow)));
-  color: #fff;
+  background: rgb(107 124 152 / 0.45);
+  color: var(--color-ink);
 }
 
 /* Component classes live in the components layer so Tailwind utilities can override them. */
@@ -236,7 +263,7 @@ body::before {
 
 /* Cyan to pale-cyan gradient for headlines; the darkest stop is 9.8:1 on a card. */
 .text-gradient {
-  background: linear-gradient(100deg, #00d2ff 0%, #7de6ff 55%, #e0f7ff 100%);
+  background: linear-gradient(100deg, #8a9dc0 0%, #a9bada 55%, #e9e6e7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -244,7 +271,7 @@ body::before {
 
 /* The one gold figure a screen may have (the finder's limit). */
 .text-gold-gradient {
-  background: linear-gradient(100deg, #f59e0b 0%, #fbbf24 100%);
+  background: linear-gradient(100deg, #ab978c 0%, #cdbfb5 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -266,22 +293,22 @@ body::before {
 }
 
 .pane:hover {
-  border-color: rgb(0 210 255 / calc(0.4 * var(--glow)));
+  border-color: rgb(var(--accent-rgb) / calc(0.4 * var(--glow)));
 }
 
 /* Cyan-tinted card for the one thing on a screen that matters most. */
 .pane-highlight {
   background:
-    linear-gradient(180deg, rgb(0 210 255 / calc(0.12 * var(--glow))), rgb(0 210 255 / calc(0.03 * var(--glow)))),
+    linear-gradient(180deg, rgb(var(--accent-rgb) / calc(0.12 * var(--glow))), rgb(var(--accent-rgb) / calc(0.03 * var(--glow)))),
     rgb(var(--glass-rgb) / 0.7);
-  border-color: rgb(0 210 255 / calc(0.3 * var(--glow)));
+  border-color: rgb(var(--accent-rgb) / calc(0.3 * var(--glow)));
 }
 
 .pane-glow {
   box-shadow:
     inset 0 1px 0 rgb(var(--haze-rgb) / 0.1),
-    0 0 0 1px rgb(0 210 255 / calc(0.12 * var(--glow))),
-    0 18px 60px -14px rgb(0 210 255 / calc(0.32 * var(--glow)));
+    0 0 0 1px rgb(var(--accent-rgb) / calc(0.12 * var(--glow))),
+    0 18px 60px -14px rgb(var(--accent-rgb) / calc(0.32 * var(--glow)));
 }
 
 .pane-flat {
@@ -292,39 +319,39 @@ body::before {
 
 /* Main action, one per screen: gold fill, navy text (8.8:1), a light gold glow. */
 .btn-gold {
-  color: #0b1120;
+  color: var(--color-gold-ink);
   background: var(--color-gold);
   box-shadow:
     inset 0 1px 0 rgb(var(--haze-rgb) / 0.35),
-    0 8px 22px -10px rgb(245 158 11 / 0.6);
+    0 8px 22px -10px rgb(var(--gold-rgb) / 0.6);
 }
 .btn-gold:hover:not(:disabled) {
   background: var(--color-gold-hover);
   box-shadow:
     inset 0 1px 0 rgb(var(--haze-rgb) / 0.45),
-    0 10px 28px -10px rgb(251 191 36 / 0.75);
+    0 10px 28px -10px rgb(var(--gold-rgb) / 0.75);
 }
 
 /* Important but not the main action: cyan-tinted glass with a cyan edge. */
 .btn-accent {
   color: var(--color-ink);
-  background: rgb(0 210 255 / calc(0.14 * var(--glow)));
+  background: rgb(var(--accent-rgb) / calc(0.14 * var(--glow)));
   box-shadow:
-    inset 0 0 0 1px rgb(0 210 255 / calc(0.5 * var(--glow))),
-    0 6px 18px -10px rgb(0 210 255 / calc(0.5 * var(--glow)));
+    inset 0 0 0 1px rgb(var(--accent-rgb) / calc(0.5 * var(--glow))),
+    0 6px 18px -10px rgb(var(--accent-rgb) / calc(0.5 * var(--glow)));
 }
 .btn-accent:hover:not(:disabled) {
-  background: rgb(0 210 255 / calc(0.22 * var(--glow)));
+  background: rgb(var(--accent-rgb) / calc(0.22 * var(--glow)));
   box-shadow:
-    inset 0 0 0 1px rgb(0 210 255 / calc(0.75 * var(--glow))),
-    0 8px 22px -10px rgb(0 210 255 / calc(0.6 * var(--glow)));
+    inset 0 0 0 1px rgb(var(--accent-rgb) / calc(0.75 * var(--glow))),
+    0 8px 22px -10px rgb(var(--accent-rgb) / calc(0.6 * var(--glow)));
 }
 
 /* Selected state: active tabs, filter chips, step dots, the slider bubble. Navy on cyan is 10.5:1. */
 .fill-accent {
-  color: #0b1120;
-  background: var(--color-accent);
-  box-shadow: 0 6px 18px -8px rgb(0 210 255 / calc(0.65 * var(--glow)));
+  color: var(--color-ink);
+  background: var(--color-accent-deep);
+  box-shadow: 0 6px 18px -8px rgb(var(--accent-rgb) / calc(0.65 * var(--glow)));
 }
 
 /* Decorative accent gradient (bars, progress, stepper lines). */
@@ -334,7 +361,7 @@ body::before {
 
 /* Hatch used wherever a loss has eaten into a layer */
 .loss-hatch {
-  background-image: repeating-linear-gradient(135deg, rgb(244 63 94 / 0.8) 0 4px, rgb(244 63 94 / 0.25) 4px 8px);
+  background-image: repeating-linear-gradient(135deg, rgb(var(--bad-rgb) / 0.8) 0 4px, rgb(var(--bad-rgb) / 0.25) 4px 8px);
 }
 
 }
@@ -354,7 +381,7 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 select option {
-  background: #131c31;
+  background: var(--color-night);
   color: var(--color-ink);
 }
 
@@ -374,12 +401,12 @@ select option {
 .wallet-adapter-button-trigger {
   color: var(--color-ink) !important;
   background: rgb(var(--glass-rgb) / 0.7) !important;
-  box-shadow: inset 0 0 0 1px rgb(0 210 255 / calc(0.45 * var(--glow)));
+  box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / calc(0.45 * var(--glow)));
   backdrop-filter: blur(12px);
 }
 .wallet-adapter-button-trigger:not([disabled]):hover {
-  background: rgb(0 210 255 / calc(0.1 * var(--glow))) !important;
-  box-shadow: inset 0 0 0 1px rgb(0 210 255 / calc(0.75 * var(--glow)));
+  background: rgb(var(--accent-rgb) / calc(0.1 * var(--glow))) !important;
+  box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / calc(0.75 * var(--glow)));
 }
 .wallet-adapter-button:not([disabled]):focus-visible {
   outline: 2px solid var(--color-accent) !important;
@@ -402,7 +429,7 @@ select option {
   font-size: 14px !important;
 }
 .wallet-adapter-dropdown-list-item:not([disabled]):hover {
-  background-color: rgb(0 210 255 / calc(0.15 * var(--glow))) !important;
+  background-color: rgb(var(--accent-rgb) / calc(0.15 * var(--glow))) !important;
 }
 .wallet-adapter-modal-overlay {
   background: rgb(var(--frost-rgb) / 0.75) !important;
@@ -415,7 +442,7 @@ select option {
   border-radius: var(--radius-card) !important;
   box-shadow:
     inset 0 1px 0 rgb(var(--haze-rgb) / 0.08),
-    0 30px 80px -24px rgb(0 210 255 / calc(0.3 * var(--glow))) !important;
+    0 30px 80px -24px rgb(var(--accent-rgb) / calc(0.3 * var(--glow))) !important;
   backdrop-filter: blur(24px);
 }
 .wallet-adapter-modal-title {
@@ -434,7 +461,7 @@ select option {
   line-height: 52px !important;
 }
 .wallet-adapter-modal-list .wallet-adapter-button:not([disabled]):hover {
-  background-color: rgb(0 210 255 / calc(0.12 * var(--glow))) !important;
+  background-color: rgb(var(--accent-rgb) / calc(0.12 * var(--glow))) !important;
 }
 .wallet-adapter-modal-list-more {
   color: var(--color-muted) !important;
@@ -443,15 +470,15 @@ select option {
 
 /* ---------------------------------------------------------------- landing hero */
 
-/* Cyan to pale-cyan wordmark, #00D2FF to #E0F7FF. */
+/* Dusk to mist wordmark, #8A9DC0 to #E9E6E7. */
 .hero-wordmark {
-  background: linear-gradient(100deg, #00d2ff 0%, #5fe1ff 40%, #b3f0ff 75%, #e0f7ff 100%);
+  background: linear-gradient(100deg, #8a9dc0 0%, #a9bada 45%, #dce3ef 80%, #e9e6e7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   letter-spacing: -0.045em;
   line-height: 0.95;
-  filter: drop-shadow(0 6px 28px rgb(0 210 255 / calc(0.3 * var(--glow))));
+  filter: drop-shadow(0 6px 28px rgb(var(--accent-rgb) / calc(0.3 * var(--glow))));
 }
 
 /* The only gold glow: a faint halo behind the hero's main button. */
@@ -464,7 +491,7 @@ select option {
   inset: -14px -24px;
   z-index: -1;
   border-radius: 9999px;
-  background: radial-gradient(closest-side, rgb(245 158 11 / 0.22), transparent);
+  background: radial-gradient(closest-side, rgb(var(--gold-rgb) / 0.22), transparent);
   pointer-events: none;
 }
 
@@ -516,7 +543,7 @@ select option {
   border-radius: 9999px;
   border: 3px solid #fff;
   background: var(--color-accent);
-  box-shadow: 0 0 0 5px rgb(0 210 255 / calc(0.25 * var(--glow))), 0 4px 12px rgb(0 0 0 / 0.5);
+  box-shadow: 0 0 0 5px rgb(var(--accent-rgb) / calc(0.25 * var(--glow))), 0 4px 12px rgb(0 0 0 / 0.5);
 }
 .gh-range::-moz-range-thumb {
   width: 22px;
@@ -524,16 +551,16 @@ select option {
   border-radius: 9999px;
   border: 3px solid #fff;
   background: var(--color-accent);
-  box-shadow: 0 0 0 5px rgb(0 210 255 / calc(0.25 * var(--glow)));
+  box-shadow: 0 0 0 5px rgb(var(--accent-rgb) / calc(0.25 * var(--glow)));
 }
 .gh-range:focus-visible {
   outline: none;
 }
 .gh-range:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 5px rgb(0 210 255 / calc(0.8 * var(--glow)));
+  box-shadow: 0 0 0 5px rgb(var(--accent-rgb) / calc(0.8 * var(--glow)));
 }
 .gh-range:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 5px rgb(0 210 255 / calc(0.8 * var(--glow)));
+  box-shadow: 0 0 0 5px rgb(var(--accent-rgb) / calc(0.8 * var(--glow)));
 }
 
 /* ---------------------------------------------------------------- hero line art (GlassHouseLineArt, the photo-error fallback) */
@@ -763,6 +790,8 @@ svg.ghh-layer {
 .ghh-img {
   object-fit: cover;
   user-select: none;
+  /* The photo's navy night sky, pulled toward the warm dusk page so no blue patch shows. */
+  filter: saturate(0.72) sepia(0.14) brightness(0.96);
 }
 
 /* Mouse parallax (desktop only; the vars stay 0 otherwise). Different depth per layer. */
@@ -810,11 +839,11 @@ svg.ghh-layer {
 /* L1: the photo dissolves into the page on every side; its rectangle never shows. */
 .ghh-vignette {
   -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 16%, #000 74%, transparent 99%),
+    linear-gradient(to bottom, transparent 2%, #000 24%, #000 74%, transparent 99%),
     linear-gradient(to right, transparent 1%, #000 16%, #000 86%, transparent 99%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 16%, #000 74%, transparent 99%),
+    linear-gradient(to bottom, transparent 2%, #000 24%, #000 74%, transparent 99%),
     linear-gradient(to right, transparent 1%, #000 16%, #000 86%, transparent 99%);
   mask-composite: intersect;
 }
@@ -1281,7 +1310,7 @@ svg.ghh-layer {
 /* Loans in the city grid: state is a data attribute, colors are tokens, changes fade in 250ms. */
 .gh-loan .gh-loan-body,
 .gh-loan .gh-loan-wheels {
-  fill: rgb(0 210 255 / calc(0.16 * var(--glow)));
+  fill: rgb(var(--accent-rgb) / calc(0.16 * var(--glow)));
   stroke: var(--color-accent);
   transition: fill 250ms ease, stroke 250ms ease;
 }
@@ -1291,25 +1320,25 @@ svg.ghh-layer {
 .gh-loan .gh-loan-sold { opacity: 0; transition: opacity 250ms ease; }
 .gh-loan .gh-loan-warn { fill: var(--color-warn); }
 .gh-loan[data-s="late1"] .gh-loan-body,
-.gh-loan[data-s="late2"] .gh-loan-body { fill: rgb(251 146 60 / 0.2); stroke: var(--color-warn); }
+.gh-loan[data-s="late2"] .gh-loan-body { fill: rgb(var(--warn-rgb) / 0.2); stroke: var(--color-warn); }
 .gh-loan[data-s="late1"] .gh-loan-wheels,
 .gh-loan[data-s="late2"] .gh-loan-wheels { fill: var(--color-warn); }
 .gh-loan[data-s="late1"] .gh-loan-warn,
 .gh-loan[data-s="late2"] .gh-loan-warn { opacity: 1; }
-.gh-loan[data-s="late2"] .gh-loan-body { fill: rgb(251 146 60 / 0.38); }
-.gh-loan[data-s="defaulted"] .gh-loan-body { fill: rgb(244 63 94 / 0.4); stroke: var(--color-bad); }
+.gh-loan[data-s="late2"] .gh-loan-body { fill: rgb(var(--warn-rgb) / 0.38); }
+.gh-loan[data-s="defaulted"] .gh-loan-body { fill: rgb(var(--bad-rgb) / 0.4); stroke: var(--color-bad); }
 .gh-loan[data-s="defaulted"] .gh-loan-wheels { fill: var(--color-bad); }
 .gh-loan[data-s="defaulted"] { animation: gh-throb 700ms ease-in-out infinite alternate; }
-.gh-loan[data-s="sold"] .gh-loan-body { fill: rgb(148 163 184 / 0.08); stroke: rgb(148 163 184 / 0.45); }
-.gh-loan[data-s="sold"] .gh-loan-wheels { fill: rgb(148 163 184 / 0.45); }
+.gh-loan[data-s="sold"] .gh-loan-body { fill: rgb(123 127 138 / 0.08); stroke: rgb(123 127 138 / 0.6); }
+.gh-loan[data-s="sold"] .gh-loan-wheels { fill: rgb(123 127 138 / 0.6); }
 .gh-loan[data-s="sold"] .gh-loan-sold { opacity: 1; }
 .gh-loan .gh-loan-sold { fill: rgb(203 213 225 / 0.85); }
 .gh-loan[data-s="sold"] { opacity: 0.55; }
 /* Legend swatches under the grid */
 .gh-key { display: inline-block; width: 9px; height: 9px; border-radius: 3px; border: 1.5px solid; }
-.gh-key-ok { border-color: var(--color-accent); background: rgb(0 210 255 / calc(0.16 * var(--glow))); }
+.gh-key-ok { border-color: var(--color-accent); background: rgb(var(--accent-rgb) / calc(0.16 * var(--glow))); }
 .gh-key-late { border: none; width: 0; height: 0; border-radius: 0; border-left: 5.5px solid transparent; border-right: 5.5px solid transparent; border-bottom: 10px solid var(--color-warn); }
-.gh-key-bad { border-color: var(--color-bad); background: rgb(244 63 94 / 0.4); }
+.gh-key-bad { border-color: var(--color-bad); background: rgb(var(--bad-rgb) / 0.4); }
 .gh-key-sold { border-color: rgb(148 163 184 / 0.6); background: linear-gradient(225deg, rgb(203 213 225 / 0.85) 0 35%, transparent 35%); }
 @keyframes gh-throb {
   from { opacity: 1; }
@@ -1319,8 +1348,8 @@ svg.ghh-layer {
 /* Glass tanks */
 .gh-tank-glass { fill: rgb(var(--haze-rgb) / 0.035); }
 .gh-tank-rim { fill: none; stroke: rgb(var(--haze-rgb) / 0.22); stroke-width: 1.5; transition: stroke 300ms ease; }
-.gh-tank[data-senior="1"] .gh-tank-rim { stroke: rgb(125 230 255 / calc(0.55 * var(--glow))); stroke-width: 2.2; }
-.gh-tank[data-empty="1"] .gh-tank-rim { stroke: rgb(244 63 94 / 0.6); }
+.gh-tank[data-senior="1"] .gh-tank-rim { stroke: rgb(var(--accent-light-rgb) / calc(0.55 * var(--glow))); stroke-width: 2.2; }
+.gh-tank[data-empty="1"] .gh-tank-rim { stroke: rgb(var(--bad-rgb) / 0.6); }
 .gh-tank[data-none="1"] .gh-tank-rim { stroke-dasharray: 5 5; stroke: rgb(var(--haze-rgb) / 0.18); }
 .gh-tank-amount { color: var(--color-muted); }
 .gh-tank-amount[data-hit="1"] { color: var(--color-bad-fg); }
@@ -1404,10 +1433,10 @@ svg.ghh-layer {
 .gh-range.gh-range-sm { height: 20px; }
 .gh-range.gh-range-sm::-webkit-slider-runnable-track { height: 6px; }
 .gh-range.gh-range-sm::-moz-range-track { height: 6px; }
-.gh-range.gh-range-sm::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -5px; border-width: 2px; box-shadow: 0 0 0 3px rgb(0 210 255 / calc(0.25 * var(--glow))); }
-.gh-range.gh-range-sm::-moz-range-thumb { width: 12px; height: 12px; border-width: 2px; box-shadow: 0 0 0 3px rgb(0 210 255 / calc(0.25 * var(--glow))); }
-.gh-range.gh-range-sm:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(0 210 255 / calc(0.85 * var(--glow))); }
-.gh-range.gh-range-sm:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgb(0 210 255 / calc(0.85 * var(--glow))); }
+.gh-range.gh-range-sm::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -5px; border-width: 2px; box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / calc(0.25 * var(--glow))); }
+.gh-range.gh-range-sm::-moz-range-thumb { width: 12px; height: 12px; border-width: 2px; box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / calc(0.25 * var(--glow))); }
+.gh-range.gh-range-sm:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / calc(0.85 * var(--glow))); }
+.gh-range.gh-range-sm:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / calc(0.85 * var(--glow))); }
 
 /* Sticky control strip: right under the sticky top bar on lg, at the top on smaller screens. */
 .gh-strip {

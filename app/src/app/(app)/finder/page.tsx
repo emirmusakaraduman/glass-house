@@ -379,7 +379,7 @@ export default function FinderPage() {
 
 function Limit({ title, value, body, active }: { title: string; value: number; body: string; active: boolean }) {
   return (
-    <div className={cx("rounded-[12px] border p-3.5 backdrop-blur", active ? "border-accent-light/60 bg-accent/15 shadow-[0_0_24px_-8px_rgb(0_210_255/calc(0.7*var(--glow)))]" : "border-haze/10 bg-haze/[0.03]")}>
+    <div className={cx("rounded-[12px] border p-3.5 backdrop-blur", active ? "border-accent-light/60 bg-accent/15 shadow-[0_0_24px_-8px_rgb(var(--accent-rgb)/calc(0.7*var(--glow)))]" : "border-haze/10 bg-haze/[0.03]")}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-sm font-semibold">{title}</span>
         {active ? <span className="text-[12.5px] font-semibold text-steel">Sets your limit</span> : null}
@@ -415,7 +415,7 @@ function MaxPrice({ value }: { value: number }) {
   }, [value]);
   return (
     <>
-      <div aria-hidden className="display num text-gold-gradient mt-1 text-[48px] drop-shadow-[0_6px_24px_rgb(245_158_11/0.3)] sm:text-[60px]">
+      <div aria-hidden className="display num text-gold-gradient mt-1 text-[48px] drop-shadow-[0_6px_24px_rgb(var(--gold-rgb)/0.3)] sm:text-[60px]">
         {usd(Math.round(shownValue))}
       </div>
       <span className="sr-only" aria-live="polite">
@@ -485,10 +485,10 @@ function MapBackdrop() {
           <rect x="500" y="200" width="50" height="35" rx="4" />
         </g>
       </svg>
-      <span className="absolute right-[18%] top-[14%] inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent/25 text-accent-light opacity-70 shadow-[0_0_24px_rgb(0_210_255/calc(0.6*var(--glow)))]">
+      <span className="absolute right-[18%] top-[14%] inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent/25 text-accent-light opacity-70 shadow-[0_0_24px_rgb(var(--accent-rgb)/calc(0.6*var(--glow)))]">
         <MapPin className="h-4 w-4" />
       </span>
-      <span className="absolute right-[6%] top-[42%] inline-flex h-7 w-7 items-center justify-center rounded-full bg-indigo/15 text-indigo opacity-60 shadow-[0_0_20px_rgb(129_140_248/calc(0.5*var(--glow)))]">
+      <span className="absolute right-[6%] top-[42%] inline-flex h-7 w-7 items-center justify-center rounded-full bg-indigo/15 text-indigo opacity-60 shadow-[0_0_20px_rgb(var(--indigo-rgb)/calc(0.5*var(--glow)))]">
         <MapPin className="h-3.5 w-3.5" />
       </span>
     </div>

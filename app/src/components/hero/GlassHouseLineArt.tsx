@@ -17,11 +17,11 @@ import { cx } from "../ui";
 // - JS only remounts the SVG for Replay and pauses the idle glint/flicker when the drawing is
 //   off-screen or the tab is hidden (data-paused).
 
-// Fixed colors on purpose: the hero art always sits in a dark "night window" (data-theme="dark"),
-// in both themes, so it keeps the dark palette.
-const CYAN = "#00d2ff";
-const TREE = "#5eead4";
-const GOLD = "#f59e0b";
+// Colors are theme tokens: the hero art always sits in a dark "night window" (data-theme="dark"),
+// in both themes, so they resolve to the dark (dusk) palette.
+const CYAN = "var(--color-accent-light)";
+const TREE = "var(--color-ok)";
+const GOLD = "var(--color-gold)";
 
 /** Delay and duration for one animated element, as CSS variables. */
 const t = (d: number, dur?: number) => ({ "--d": `${d}s`, ...(dur ? { "--t": `${dur}s` } : {}) }) as CSSProperties;
@@ -38,12 +38,12 @@ function Scene() {
     <>
       <defs>
         <linearGradient id="gha-light" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#fbbf24" stopOpacity="0.85" />
+          <stop offset="0" stopColor="var(--color-gold-hover)" stopOpacity="0.85" />
           <stop offset="1" stopColor={GOLD} stopOpacity="0.05" />
         </linearGradient>
         <linearGradient id="gha-beam" x1="1" y1="0" x2="0" y2="0">
-          <stop offset="0" stopColor="#fbbf24" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#fbbf24" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--color-gold-hover)" stopOpacity="0.55" />
+          <stop offset="1" stopColor="var(--color-gold-hover)" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="gha-sweep" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
@@ -77,8 +77,8 @@ function Scene() {
 
       {/* ---------------------------------------------------------- ground and pulse */}
       <ellipse className="gha-pulse" style={t(4.6, 0.9)} cx="300" cy="362" rx="230" ry="18" fill="url(#gha-pulse)" />
-      <path className="gha-draw" style={t(0, 0.6)} pathLength={1} d="M20 360 H620" stroke="rgb(255 255 255 / 0.2)" strokeWidth="2" />
-      <path className="gha-draw" style={t(0.35, 0.5)} pathLength={1} d="M440 374 H612" stroke="rgb(255 255 255 / 0.2)" strokeWidth="1.5" />
+      <path className="gha-draw" style={t(0, 0.6)} pathLength={1} d="M20 360 H620" stroke="rgb(var(--haze-rgb) / 0.2)" strokeWidth="2" />
+      <path className="gha-draw" style={t(0.35, 0.5)} pathLength={1} d="M440 374 H612" stroke="rgb(var(--haze-rgb) / 0.2)" strokeWidth="1.5" />
 
       {/* ---------------------------------------------------------- reflection (built from the house) */}
       <g className="gha-fade gha-reflection" style={t(4.6, 0.9)} mask="url(#gha-reflect-mask)">
@@ -119,7 +119,7 @@ function Scene() {
             <rect x="184" y="196" width="108" height="32" fill="url(#gha-light)" />
             <rect x="308" y="196" width="130" height="32" fill="url(#gha-light)" />
           </g>
-          <g fill="#fbbf24">
+          <g fill="var(--color-gold-hover)">
             <circle className="gha-pop" style={t(3.25)} cx="200" cy="276" r="3.5" />
             <circle className="gha-pop" style={t(3.3)} cx="296" cy="276" r="3.5" />
             <circle className="gha-pop" style={t(3.55)} cx="240" cy="186" r="3" />
@@ -156,30 +156,30 @@ function Scene() {
       <g>
         <path className="gha-draw" style={t(2.45, 0.3)} pathLength={1} d="M320 114 V158" stroke={CYAN} strokeOpacity="0.4" strokeWidth="1.5" />
         <rect mask="url(#gha-capsule-mask)" x="196" y="58" width="248" height="56" rx="28" fill={CYAN} fillOpacity="0.05" stroke={CYAN} strokeWidth="2" strokeDasharray="7 7" />
-        <g stroke="rgb(255 255 255 / 0.3)" strokeWidth="1.5" strokeDasharray="3 4">
+        <g stroke="rgb(var(--haze-rgb) / 0.3)" strokeWidth="1.5" strokeDasharray="3 4">
           <path className="gha-fade" style={t(2.85, 0.2)} d="M270 86 H302" />
           <path className="gha-fade" style={t(3.15, 0.2)} d="M338 86 H370" />
         </g>
         {/* USDC coin */}
         <g className="gha-pop" style={t(2.7)}>
-          <circle cx="252" cy="86" r="17" fill="#131c31" stroke={CYAN} strokeWidth="2" />
+          <circle cx="252" cy="86" r="17" fill="var(--color-night)" stroke={CYAN} strokeWidth="2" />
           <text x="252" y="92" textAnchor="middle" fontSize="17" fontWeight="800" fill={CYAN} fontFamily="var(--font-jakarta), sans-serif">
             $
           </text>
         </g>
         {/* escrow lock */}
         <g className="gha-pop" style={t(3.0)}>
-          <circle cx="320" cy="86" r="17" fill="#131c31" stroke={CYAN} strokeWidth="2" />
+          <circle cx="320" cy="86" r="17" fill="var(--color-night)" stroke={CYAN} strokeWidth="2" />
           <path d="M314 85 v-4 a6 6 0 0 1 12 0 v4" fill="none" stroke={CYAN} strokeWidth="1.8" strokeLinecap="round" />
           <rect x="311" y="85" width="18" height="12" rx="3" fill={CYAN} fillOpacity="0.2" stroke={CYAN} strokeWidth="1.8" />
         </g>
         {/* title confirmed */}
         <g className="gha-pop" style={t(3.35)}>
-          <circle cx="388" cy="86" r="17" fill="#131c31" stroke="#34d399" strokeWidth="2" />
-          <path d="M380 86 l5 5 l10 -11" fill="none" stroke="#34d399" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="388" cy="86" r="17" fill="var(--color-night)" stroke="var(--color-ok)" strokeWidth="2" />
+          <path d="M380 86 l5 5 l10 -11" fill="none" stroke="var(--color-ok)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
         </g>
         {/* a light dot carries the money along the capsule */}
-        <circle className="gha-dot" cx="270" cy="86" r="4" fill="#e0f7ff" />
+        <circle className="gha-dot" cx="270" cy="86" r="4" fill="var(--color-accent-pale)" />
       </g>
 
       {/* ---------------------------------------------------------- car (parks at the entrance) */}
@@ -187,18 +187,18 @@ function Scene() {
         <path className="gha-fade" style={t(4.45, 0.35)} d="M424 331 L372 318 L372 348 Z" fill="url(#gha-beam)" />
         <path
           d="M424 346 V334 Q424 327 432 326 L456 324 L478 306 Q482 303 488 303 L520 303 Q527 303 531 308 L546 323 L562 325 Q570 326 570 334 V346 H555 A15 15 0 0 0 525 346 H467 A15 15 0 0 0 437 346 Z"
-          fill="#131c31"
+          fill="var(--color-night)"
           stroke={CYAN}
           strokeWidth="2"
           strokeLinejoin="round"
         />
         <path d="M462 323 L480 309 L505 309 L505 323 Z M510 309 L527 309 L540 323 L510 323 Z" fill={CYAN} fillOpacity="0.12" stroke={CYAN} strokeWidth="1.5" strokeLinejoin="round" />
         <path d="M508 326 V343 M496 331 h7" stroke={CYAN} strokeWidth="1.5" strokeLinecap="round" />
-        <rect className="gha-fade" style={t(4.4, 0.3)} x="424" y="329" width="7" height="5" rx="2" fill="#fbbf24" />
-        <rect x="564" y="330" width="6" height="5" rx="2" fill="#f43f5e" fillOpacity="0.8" />
+        <rect className="gha-fade" style={t(4.4, 0.3)} x="424" y="329" width="7" height="5" rx="2" fill="var(--color-gold-hover)" />
+        <rect x="564" y="330" width="6" height="5" rx="2" fill="var(--color-bad)" fillOpacity="0.8" />
         {[452, 540].map((cx) => (
           <g key={cx} className="gha-wheel">
-            <circle cx={cx} cy="347" r="13" fill="#0b1120" stroke={CYAN} strokeWidth="2" />
+            <circle cx={cx} cy="347" r="13" fill="var(--color-frost)" stroke={CYAN} strokeWidth="2" />
             <circle cx={cx} cy="347" r="4.5" fill="none" stroke={CYAN} strokeWidth="1.5" />
             <path d={`M${cx} 342.5 V336 M${cx + 3.9} 349.3 l5.6 3.2 M${cx - 3.9} 349.3 l-5.6 3.2`} stroke={CYAN} strokeWidth="1.5" strokeLinecap="round" />
           </g>
@@ -247,7 +247,7 @@ export function GlassHouseLineArt({ className }: { className?: string }) {
         onClick={() => setRun((n) => n + 1)}
         aria-label="Replay animation"
         title="Replay animation"
-        className="absolute bottom-1 right-1 inline-flex h-9 w-9 items-center justify-center rounded-full border border-accent/30 bg-[rgb(19_28_49/0.7)] text-accent-ink backdrop-blur hover:border-accent/60 hover:bg-accent/10 motion-reduce:hidden"
+        className="absolute bottom-1 right-1 inline-flex h-9 w-9 items-center justify-center rounded-full border border-accent/30 bg-[rgb(var(--glass-rgb)/0.7)] text-accent-ink backdrop-blur hover:border-accent/60 hover:bg-accent/10 motion-reduce:hidden"
       >
         <RotateCcw className="h-4 w-4" aria-hidden />
       </button>

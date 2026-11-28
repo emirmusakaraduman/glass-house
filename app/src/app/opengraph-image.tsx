@@ -18,11 +18,11 @@ export default async function OpenGraphImage() {
   const src = `data:image/png;base64,${logo.toString("base64")}`;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "#0b1120" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "#171413" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt="" width={LOGO.width} height={LOGO.height} style={{ width: LOGO.width, height: LOGO.height }} />
         {/* One span per letter: Satori sizes a long word wider than it draws it, which showed as a gap after "Transparent". */}
-        <div style={{ marginTop: 28, display: "flex", fontSize: 40, color: "#f1f5f9" }}>
+        <div style={{ marginTop: 28, display: "flex", fontSize: 40, color: "#e9e6e7" }}>
           {[...TAGLINE].map((c, i) => (c === " " ? <span key={i} style={{ width: 11 }} /> : <span key={i}>{c}</span>))}
         </div>
       </div>

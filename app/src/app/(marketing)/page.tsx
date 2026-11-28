@@ -76,7 +76,7 @@ export default function Home() {
             {DATA_SOURCE === "mock" ? (
               <AlertTriangle className="h-3.5 w-3.5 text-warn" aria-hidden />
             ) : (
-              <span className="h-2 w-2 rounded-full bg-ok shadow-[0_0_8px_rgb(52_211_153/calc(0.8*var(--glow)))]" aria-hidden />
+              <span className="h-2 w-2 rounded-full bg-ok shadow-[0_0_8px_rgb(var(--ok-rgb)/calc(0.8*var(--glow)))]" aria-hidden />
             )}
             {DATA_SOURCE === "mock" ? "Demo data, same rules as the devnet program" : "Live on Solana devnet"}
           </span>
@@ -230,11 +230,11 @@ export default function Home() {
       {/* ------------------------------------------------------------ closing */}
       <GlassCard variant="glow" className="relative overflow-hidden px-6 py-12 text-center sm:px-10 sm:py-16">
         {/* The hero photo lives in the hero now; here a quiet cyan wash with a warm hint at the bottom. */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_90%_at_50%_0%,rgb(0_210_255/calc(0.16*var(--glow))),transparent_70%),radial-gradient(50%_60%_at_50%_115%,rgb(245_158_11/0.09),transparent_70%)]" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_90%_at_50%_0%,rgb(var(--accent-rgb)/calc(0.16*var(--glow))),transparent_70%),radial-gradient(50%_60%_at_50%_115%,rgb(var(--gold-rgb)/0.09),transparent_70%)]" aria-hidden />
         <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-48 w-[70%] rounded-full bg-accent/20 blur-3xl" aria-hidden />
         {/* The glowing PNG reads only on dark; light pages get the solid mark (brand README). */}
         <span className="relative mx-auto mb-6 w-[104px] sm:w-[120px]" style={{ display: "var(--logo-glass)" }}>
-          <Image src={brandMark} alt="" sizes="120px" className="h-auto w-full drop-shadow-[0_0_18px_rgb(0_210_255/calc(0.4*var(--glow)))]" />
+          <Image src={brandMark} alt="" sizes="120px" className="h-auto w-full drop-shadow-[0_0_18px_rgb(var(--accent-rgb)/calc(0.4*var(--glow)))]" />
         </span>
         <span className="relative mx-auto mb-6 w-fit" style={{ display: "var(--logo-solid)" }}>
           <LogoMark size={110} variant="solid" />

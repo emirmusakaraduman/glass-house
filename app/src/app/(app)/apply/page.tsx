@@ -494,7 +494,7 @@ function DownSlider({ value, min, max, price, onChange }: { value: number; min: 
         </span>
         <div className="absolute inset-x-0 top-[38px] h-2.5 rounded-full bg-haze/10">
           <div className="absolute inset-y-0 left-0 rounded-l-full bg-[repeating-linear-gradient(135deg,rgb(var(--haze-rgb)/0.14)_0_4px,transparent_4px_8px)]" style={{ width: at(min) }} />
-          <div className="bg-accent-gradient absolute inset-y-0 left-0 rounded-full shadow-[0_0_14px_rgb(0_210_255/calc(0.6*var(--glow)))]" style={{ width: at(value) }} />
+          <div className="bg-accent-gradient absolute inset-y-0 left-0 rounded-full shadow-[0_0_14px_rgb(var(--accent-rgb)/calc(0.6*var(--glow)))]" style={{ width: at(value) }} />
         </div>
         <span className="absolute top-[30px] h-[26px] w-px bg-haze/60" style={{ left: at(min) }} aria-hidden />
         <span className="absolute top-[60px] -translate-x-1/2 whitespace-nowrap text-[12px] font-semibold text-muted" style={{ left: at(min) }} aria-hidden>
@@ -513,7 +513,7 @@ function DownSlider({ value, min, max, price, onChange }: { value: number; min: 
           style={{ left: at(min), right: 0 }}
         />
         <span
-          className="pointer-events-none absolute top-[33px] h-5 w-5 -translate-x-1/2 rounded-full border-2 border-white bg-accent shadow-[0_0_0_4px_rgb(0_210_255/calc(0.35*var(--glow))),0_4px_12px_rgb(0_0_0/0.5)] peer-focus-visible:ring-4 peer-focus-visible:ring-accent-light/80"
+          className="pointer-events-none absolute top-[33px] h-5 w-5 -translate-x-1/2 rounded-full border-2 border-white bg-accent shadow-[0_0_0_4px_rgb(var(--accent-rgb)/calc(0.35*var(--glow))),0_4px_12px_rgb(0_0_0/0.5)] peer-focus-visible:ring-4 peer-focus-visible:ring-accent-light/80"
           style={{ left: at(value) }}
           aria-hidden
         />
@@ -588,7 +588,7 @@ function AffordBar({ dti, pool }: { dti: number; pool: PoolParams }) {
       </div>
       <div className="relative pb-5 pt-1">
         <div className="relative h-3 overflow-hidden rounded-full bg-haze/10" role="img" aria-label={`Installment is ${finite ? pct(dti, 1) : "more than all"} of free income; the limit is ${pct(pool.maxDti, 0)}.`}>
-          <div className={cx("h-full rounded-full", ok ? "bg-ok shadow-[0_0_12px_rgb(52_211_153/calc(0.6*var(--glow)))]" : "bg-warn shadow-[0_0_12px_rgb(251_146_60/0.6)]")} style={{ width: `${fill * 100}%` }} />
+          <div className={cx("h-full rounded-full", ok ? "bg-ok shadow-[0_0_12px_rgb(var(--ok-rgb)/calc(0.6*var(--glow)))]" : "bg-warn shadow-[0_0_12px_rgb(var(--warn-rgb)/0.6)]")} style={{ width: `${fill * 100}%` }} />
         </div>
         <span className="absolute top-0 h-5 w-0.5 rounded bg-ink" style={{ left: `${(pool.maxDti / scale) * 100}%` }} aria-hidden />
         <span className="absolute top-6 -translate-x-1/2 whitespace-nowrap text-[12px] font-semibold text-muted" style={{ left: `${(pool.maxDti / scale) * 100}%` }} aria-hidden>
@@ -698,7 +698,7 @@ function LoanSummary({
 
       <div className="border-t border-haze/[0.08] pt-4">
         <div className="dense text-[13px] text-muted">Monthly installment</div>
-        <div className="display num text-gradient text-[40px] drop-shadow-[0_6px_24px_rgb(0_210_255/calc(0.5*var(--glow)))]">{usd(cost.installment, { cents: true })}</div>
+        <div className="display num text-gradient text-[40px] drop-shadow-[0_6px_24px_rgb(var(--accent-rgb)/calc(0.5*var(--glow)))]">{usd(cost.installment, { cents: true })}</div>
         <div className="text-sm text-muted">
           {pool.termMonths} months, {pct(pool.annualRate, 0)} fixed
         </div>

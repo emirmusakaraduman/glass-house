@@ -153,7 +153,7 @@ export default function TransparencyPage() {
 
       {/* ------------------------------------------------------------ overdue */}
       {crankable.length > 0 ? (
-        <section aria-labelledby="overdue-title" className="pane border-bad/40 bg-[linear-gradient(135deg,rgb(248_113_113/0.14),rgb(248_113_113/0.04))] p-5 hover:border-bad/60 sm:p-6">
+        <section aria-labelledby="overdue-title" className="pane border-bad/40 bg-[linear-gradient(135deg,rgb(var(--bad-rgb)/0.14),rgb(var(--bad-rgb)/0.04))] p-5 hover:border-bad/60 sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 id="overdue-title" className="title inline-flex items-center gap-2.5 text-lg">
               <IconBadge icon={AlertTriangle} size="sm" tone="bad" />

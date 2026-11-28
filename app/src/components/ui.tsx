@@ -132,7 +132,7 @@ export function Field({ label, hint, children }: { label: string; hint?: ReactNo
 /** `autoFocus` marks the field for Modal to focus when it opens. */
 export function MoneyInput({ value, onChange, min = 0, step = 100, ariaLabel, autoFocus }: { value: number; onChange: (v: number) => void; min?: number; step?: number; ariaLabel?: string; autoFocus?: boolean }) {
   return (
-    <div className={cx(INPUT_SHELL, "flex items-center px-3.5 focus-within:border-accent-light/70 focus-within:shadow-[0_0_0_3px_rgb(0_210_255/calc(0.35*var(--glow)))]")}>
+    <div className={cx(INPUT_SHELL, "flex items-center px-3.5 focus-within:border-accent-light/70 focus-within:shadow-[0_0_0_3px_rgb(var(--accent-rgb)/calc(0.35*var(--glow)))]")}>
       <span className="mr-1.5 text-muted">$</span>
       <input
         aria-label={ariaLabel}
@@ -153,7 +153,7 @@ export function TextInput(props: ComponentProps<"input">) {
   return (
     <input
       {...props}
-      className={cx(INPUT_SHELL, "px-3.5 outline-none focus-visible:border-accent-light/70 focus-visible:shadow-[0_0_0_3px_rgb(0_210_255/calc(0.35*var(--glow)))]", props.className)}
+      className={cx(INPUT_SHELL, "px-3.5 outline-none focus-visible:border-accent-light/70 focus-visible:shadow-[0_0_0_3px_rgb(var(--accent-rgb)/calc(0.35*var(--glow)))]", props.className)}
     />
   );
 }
@@ -214,7 +214,7 @@ export function SampleDataBadge() {
 }
 
 const ICON_TONE = {
-  accent: "border-accent/30 bg-[linear-gradient(135deg,rgb(0_210_255/calc(0.22*var(--glow))),rgb(0_210_255/calc(0.06*var(--glow))))] text-accent-ink",
+  accent: "border-accent/30 bg-[linear-gradient(135deg,rgb(var(--accent-rgb)/calc(0.22*var(--glow))),rgb(var(--accent-rgb)/calc(0.06*var(--glow))))] text-accent-ink",
   indigo: "border-indigo/30 bg-indigo/10 text-indigo",
   ok: "border-ok/30 bg-ok/10 text-ok",
   warn: "border-warn/30 bg-warn/10 text-warn",

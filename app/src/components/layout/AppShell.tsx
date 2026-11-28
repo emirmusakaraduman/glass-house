@@ -30,7 +30,7 @@ export function AppSidebar() {
                     className={cx(
                       "flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-[15px] font-medium transition-[background,color,box-shadow]",
                       active
-                        ? "nav-active bg-[linear-gradient(135deg,rgb(0_210_255/calc(0.45*var(--glow))),rgb(0_210_255/calc(0.2*var(--glow))))] text-ink shadow-[inset_0_1px_0_rgb(var(--haze-rgb)/0.12),0_0_0_1px_rgb(125_230_255/calc(0.35*var(--glow))),0_8px_24px_-10px_rgb(0_210_255/calc(0.8*var(--glow)))]"
+                        ? "nav-active bg-[linear-gradient(135deg,rgb(var(--accent-rgb)/calc(0.45*var(--glow))),rgb(var(--accent-rgb)/calc(0.2*var(--glow))))] text-ink shadow-[inset_0_1px_0_rgb(var(--haze-rgb)/0.12),0_0_0_1px_rgb(var(--accent-light-rgb)/calc(0.35*var(--glow))),0_8px_24px_-10px_rgb(var(--accent-rgb)/calc(0.8*var(--glow)))]"
                         : "text-muted hover:bg-haze/[0.05] hover:text-ink",
                     )}
                   >
@@ -98,7 +98,7 @@ export function AppTabBar() {
                 <span
                   className={cx(
                     "inline-flex h-8 w-12 items-center justify-center rounded-full transition-[background,box-shadow]",
-                    active && "tab-active bg-accent/30 shadow-[0_0_0_1px_rgb(125_230_255/calc(0.4*var(--glow))),0_6px_18px_-6px_rgb(0_210_255/calc(0.9*var(--glow)))]",
+                    active && "tab-active bg-accent/30 shadow-[0_0_0_1px_rgb(var(--accent-light-rgb)/calc(0.4*var(--glow))),0_6px_18px_-6px_rgb(var(--accent-rgb)/calc(0.9*var(--glow)))]",
                   )}
                 >
                   <Icon className={cx("h-[18px] w-[18px]", active && "text-accent-light")} aria-hidden />

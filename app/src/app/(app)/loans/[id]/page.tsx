@@ -191,7 +191,7 @@ export default function LoanPage() {
             </Pane>
             <section
               aria-labelledby="flag-title"
-              className={cx("pane flex flex-col p-5 sm:p-6", crankable && "border-bad/45 bg-[linear-gradient(135deg,rgb(248_113_113/0.16),rgb(248_113_113/0.04))] hover:border-bad/60")}
+              className={cx("pane flex flex-col p-5 sm:p-6", crankable && "border-bad/45 bg-[linear-gradient(135deg,rgb(var(--bad-rgb)/0.16),rgb(var(--bad-rgb)/0.04))] hover:border-bad/60")}
             >
               <div className="flex items-center gap-2.5">
                 <IconBadge icon={Flag} size="sm" tone={crankable ? "bad" : "accent"} />
@@ -442,7 +442,7 @@ function RolePanel(props: {
 
 function RoleCard({ icon, title, role, active, children }: { icon: LucideIcon; title: string; role: string; active: boolean; children: React.ReactNode }) {
   return (
-    <div className={cx("rounded-[12px] border p-4", active ? "border-accent-light/50 bg-accent/[0.12] shadow-[0_0_24px_-10px_rgb(0_210_255/calc(0.8*var(--glow)))]" : "border-haze/[0.08] bg-haze/[0.02]")}>
+    <div className={cx("rounded-[12px] border p-4", active ? "border-accent-light/50 bg-accent/[0.12] shadow-[0_0_24px_-10px_rgb(var(--accent-rgb)/calc(0.8*var(--glow)))]" : "border-haze/[0.08] bg-haze/[0.02]")}>
       <div className="flex items-start gap-2.5">
         <IconBadge icon={icon} size="sm" tone={active ? "accent" : "indigo"} />
         <div className="min-w-0">
