@@ -143,64 +143,66 @@
 }
 [data-theme="light"] {
   color-scheme: light;
-  /* Light mode is unchanged by the dusk palette: these were inherited from @theme before. */
-  --color-accent: #00d2ff;
-  --color-gold: #f59e0b;
-  --color-gold-hover: #fbbf24;
-  --color-gold-ink: #0b1120;
-  --accent-rgb: 0 210 255;
-  --accent-light-rgb: 125 230 255;
-  --gold-rgb: 245 158 11;
-  --ok-rgb: 52 211 153;
-  --warn-rgb: 251 146 60;
-  --bad-rgb: 248 113 113;
-  --indigo-rgb: 129 140 248;
-  --haze-rgb: 15 23 42;
-  --glass-rgb: 255 255 255;
-  --frost-rgb: 245 248 252;
+  /* RGB triplets behind rgb(var(--x-rgb) / a) in components (added with the dusk palette), set to the
+     light palette: accent #6B7C98, accent-light #4A5A75, gold #AB978C, ok #356B47, warn #8F5316,
+     bad #A8403C, indigo #7A665C. */
+  --accent-rgb: 107 124 152;
+  --accent-light-rgb: 74 90 117;
+  --gold-rgb: 171 151 140;
+  --ok-rgb: 53 107 71;
+  --warn-rgb: 143 83 22;
+  --bad-rgb: 168 64 60;
+  --indigo-rgb: 122 102 92;
+  --haze-rgb: 31 27 26;
+  --glass-rgb: 250 249 249;
+  --frost-rgb: 233 230 231;
   --glow: 0.45;
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.06);
-  --stack-face: linear-gradient(135deg, #ecfeff, #cffafe);
-  --stack-fill: #cffafe;
-  --stack-layer: #cffafe;
-  --stack-senior: linear-gradient(90deg, #a5f3fc, #cffafe);
-  --stack-edge-strong: #0891b2;
-  --stack-edge: #0891b2;
-  --stack-edge-soft: rgb(8 145 178 / 0.55);
+  --shadow-card: 0 1px 2px rgb(31 27 26 / 0.06), 0 8px 24px rgb(31 27 26 / 0.06);
+  --stack-face: linear-gradient(135deg, #eef1f6, #dce3ef);
+  --stack-fill: #dce3ef;
+  --stack-layer: #dce3ef;
+  --stack-senior: linear-gradient(90deg, #c5d0e4, #dce3ef);
+  --stack-edge-strong: #4a5a75;
+  --stack-edge: #4a5a75;
+  --stack-edge-soft: rgb(74 90 117 / 0.55);
   --logo-glass: none;
   --logo-solid: block;
   --logo-solid-color: #4a5a75;
   --vignette-rgb: 248 113 113;
   --vignette-pulse: 0.18;
   --vignette-rest: 0.08;
-  --color-frost: #f5f8fc;
-  --color-night: #ffffff;
-  --color-surface: #ffffff;
-  --color-ink: #0b1120;
-  --color-muted: #475569;
-  --color-steel: #0e7490;
-  --color-steel-soft: #64748b;
-  --color-accent-light: #0e7490;
-  --color-accent-deep: #0e7490;
-  --color-accent-pale: #ecfeff;
-  --color-indigo: #4f46e5;
-  --color-ok: #047857;
-  --color-warn: #c2410c;
-  --color-bad: #be123c;
-  --color-bad-fg: #be123c;
-  --color-haze: #0f172a;
-  --color-line: #e2e8f0;
-  --color-line-hover: rgb(14 116 144 / 0.35);
-  --color-surface-2: #f1f5f9;
-  --color-accent-ink: #0e7490;
-  --color-ok-soft: #ecfdf5;
-  --color-warn-soft: #fff7ed;
-  --color-bad-soft: #fff1f2;
-  --color-chart-home: #0891b2;
-  --color-chart-car: #6366f1;
-  --color-chart-grid: #e2e8f0;
-  --color-liquid-top: #22d3ee;
-  --color-liquid-bottom: #0891b2;
+  --color-frost: #e9e6e7;
+  --color-night: #faf9f9;
+  --color-surface: #faf9f9;
+  --color-ink: #1f1b1a;
+  --color-muted: #5e5653; /* 6.8:1 on surface */
+  --color-steel: #4a5a75; /* 6.6:1 on surface */
+  --color-steel-soft: #7b7f8a;
+  --color-accent: #6b7c98;
+  --color-accent-light: #4a5a75;
+  --color-accent-deep: #4a5a75;
+  --color-accent-pale: #eef1f6;
+  --color-gold: #ab978c; /* fill only; text on it is gold-ink (6.1:1, 7.4:1 on hover) */
+  --color-gold-hover: #b9a79d;
+  --color-gold-ink: #1f1b1a;
+  --color-indigo: #7a665c;
+  --color-ok: #356b47;
+  --color-warn: #8f5316;
+  --color-bad: #a8403c;
+  --color-bad-fg: #a8403c;
+  --color-haze: #1f1b1a;
+  --color-line: #d6d1cf;
+  --color-line-hover: rgb(74 90 117 / 0.35);
+  --color-surface-2: #f0eded;
+  --color-accent-ink: #4a5a75;
+  --color-ok-soft: #ebf0ed;
+  --color-warn-soft: #f4eee8;
+  --color-bad-soft: #f6ecec;
+  --color-chart-home: #5a6b88;
+  --color-chart-car: #8c7466;
+  --color-chart-grid: #dedad8;
+  --color-liquid-top: #a9bada;
+  --color-liquid-bottom: #6b7c98;
   color: var(--color-ink);
 }
 
@@ -1580,52 +1582,54 @@ svg.ghh-layer {
 }
 
 /* ---------------------------------------------------------------- light mode: component overrides */
-/* Light is white glass on a pale page: no glows, a soft card shadow, slate edges, deep-cyan text. */
+/* Light is warm-grey glass on a warm-grey page: no glows, a soft warm card shadow, taupe-grey edges, dusk-blue text. */
 [data-theme="light"] body::before {
   background:
-    radial-gradient(60rem 32rem at 50% -12rem, rgb(0 210 255 / 0.1), transparent 70%),
-    radial-gradient(42rem 32rem at calc(100% + 8rem) 30%, rgb(14 116 144 / 0.05), transparent 70%);
+    radial-gradient(60rem 32rem at 50% -12rem, rgb(107 124 152 / 0.12), transparent 70%),
+    radial-gradient(42rem 32rem at calc(100% + 8rem) 30%, rgb(74 90 117 / 0.05), transparent 70%);
 }
-[data-theme="light"] ::selection { background: rgb(8 145 178 / 0.22); color: var(--color-ink); }
+[data-theme="light"] ::selection { background: rgb(107 124 152 / 0.28); color: var(--color-ink); }
 [data-theme="light"] .pane {
-  background: rgb(255 255 255 / 0.85);
+  background: rgb(250 249 249 / 0.85);
   border-color: var(--color-line);
   box-shadow: var(--shadow-card);
 }
 [data-theme="light"] .pane:hover { border-color: var(--color-line-hover); }
 [data-theme="light"] .pane-highlight {
-  background: linear-gradient(180deg, rgb(8 145 178 / 0.08), rgb(8 145 178 / 0.02)), rgb(255 255 255 / 0.9);
-  border-color: rgb(14 116 144 / 0.3);
+  background: linear-gradient(180deg, rgb(107 124 152 / 0.1), rgb(107 124 152 / 0.03)), rgb(250 249 249 / 0.9);
+  border-color: rgb(74 90 117 / 0.3);
 }
-[data-theme="light"] .pane-glow { box-shadow: 0 0 0 1px rgb(14 116 144 / 0.18), 0 12px 32px -14px rgb(14 116 144 / 0.25); }
+[data-theme="light"] .pane-glow { box-shadow: 0 0 0 1px rgb(74 90 117 / 0.18), 0 12px 32px -14px rgb(74 90 117 / 0.25); }
 [data-theme="light"] .pane-flat { border-color: var(--color-line); background: var(--color-surface-2); }
-[data-theme="light"] .btn-gold { color: var(--color-gold-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 6px 16px -10px rgb(180 83 9 / 0.6); }
-[data-theme="light"] .btn-gold:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 8px 20px -10px rgb(180 83 9 / 0.7); }
-[data-theme="light"] .btn-accent { color: var(--color-accent-ink); background: #ecfeff; box-shadow: inset 0 0 0 1px rgb(14 116 144 / 0.45); }
-[data-theme="light"] .btn-accent:hover:not(:disabled) { background: #cffafe; box-shadow: inset 0 0 0 1px rgb(14 116 144 / 0.7); }
-/* Selected chips and tabs: deep cyan fill, white text (5.4:1). */
-[data-theme="light"] .fill-accent { color: #ffffff; background: #0e7490; box-shadow: none; }
-/* The one gold figure: darker gold on light so it keeps 4.5:1 (#B45309 is 5.0:1 on white). */
-[data-theme="light"] .text-gold-gradient { background-image: linear-gradient(100deg, #b45309 0%, #c2410c 100%); }
-[data-theme="light"] .text-gradient { background-image: linear-gradient(100deg, #0e7490 0%, #0891b2 100%); }
-[data-theme="light"] .hero-wordmark { background-image: linear-gradient(100deg, #0e7490 0%, #0891b2 100%); filter: none; }
-[data-theme="light"] .loss-hatch { background-image: repeating-linear-gradient(135deg, rgb(190 18 60 / 0.75) 0 4px, rgb(190 18 60 / 0.18) 4px 8px); }
-[data-theme="light"] select option { background: #ffffff; color: var(--color-ink); }
-[data-theme="light"] :focus-visible { outline-color: #0e7490; }
-[data-theme="light"] .gh-range::-webkit-slider-thumb { border-color: #ffffff; box-shadow: 0 0 0 4px rgb(8 145 178 / 0.2), 0 2px 6px rgb(15 23 42 / 0.25); }
-[data-theme="light"] .gh-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(14 116 144 / 0.8); }
-/* Wallet adapter: white button and modal, dark text. */
-[data-theme="light"] .wallet-adapter-button-trigger { background: #ffffff !important; box-shadow: inset 0 0 0 1px rgb(14 116 144 / 0.45); color: var(--color-ink) !important; }
-[data-theme="light"] .wallet-adapter-button-trigger:not([disabled]):hover { background: #ecfeff !important; }
-[data-theme="light"] .wallet-adapter-dropdown-list { background: #ffffff !important; border-color: var(--color-line); box-shadow: 0 16px 40px -16px rgb(15 23 42 / 0.25) !important; }
+[data-theme="light"] .btn-gold { color: var(--color-gold-ink); box-shadow: inset 0 1px 0 rgb(250 249 249 / 0.4), 0 6px 16px -10px rgb(122 102 92 / 0.6); }
+[data-theme="light"] .btn-gold:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgb(250 249 249 / 0.5), 0 8px 20px -10px rgb(122 102 92 / 0.7); }
+[data-theme="light"] .btn-accent { color: var(--color-accent-ink); background: var(--color-accent-pale); box-shadow: inset 0 0 0 1px rgb(74 90 117 / 0.45); }
+[data-theme="light"] .btn-accent:hover:not(:disabled) { background: #dce3ef; box-shadow: inset 0 0 0 1px rgb(74 90 117 / 0.7); }
+/* Selected chips and tabs: dusk fill, white text (7.0:1). */
+[data-theme="light"] .fill-accent { color: #ffffff; background: #4a5a75; box-shadow: none; }
+/* The one gold figure: taupe on light. Gold #AB978C is only 2.7:1 as text, so the gradient runs from
+   #77645B (4.5:1 on the page, 5.3:1 on a card) to #5E5653 (5.8:1, 6.8:1). */
+[data-theme="light"] .text-gold-gradient { background-image: linear-gradient(100deg, #77645b 0%, #5e5653 100%); }
+/* Gradient headlines: #4A5A75 to #586885, both at least 4.5:1 on the page and on cards. */
+[data-theme="light"] .text-gradient { background-image: linear-gradient(100deg, #4a5a75 0%, #586885 100%); }
+[data-theme="light"] .hero-wordmark { background-image: linear-gradient(100deg, #4a5a75 0%, #586885 100%); filter: none; }
+[data-theme="light"] .loss-hatch { background-image: repeating-linear-gradient(135deg, rgb(168 64 60 / 0.75) 0 4px, rgb(168 64 60 / 0.18) 4px 8px); }
+[data-theme="light"] select option { background: var(--color-surface); color: var(--color-ink); }
+[data-theme="light"] :focus-visible { outline-color: #4a5a75; }
+[data-theme="light"] .gh-range::-webkit-slider-thumb { border-color: var(--color-surface); box-shadow: 0 0 0 4px rgb(107 124 152 / 0.25), 0 2px 6px rgb(31 27 26 / 0.25); }
+[data-theme="light"] .gh-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(74 90 117 / 0.8); }
+/* Wallet adapter: warm-white button and modal, dark text. */
+[data-theme="light"] .wallet-adapter-button-trigger { background: var(--color-surface) !important; box-shadow: inset 0 0 0 1px rgb(74 90 117 / 0.45); color: var(--color-ink) !important; }
+[data-theme="light"] .wallet-adapter-button-trigger:not([disabled]):hover { background: var(--color-accent-pale) !important; }
+[data-theme="light"] .wallet-adapter-dropdown-list { background: var(--color-surface) !important; border-color: var(--color-line); box-shadow: 0 16px 40px -16px rgb(31 27 26 / 0.25) !important; }
 [data-theme="light"] .wallet-adapter-dropdown-list-item { color: var(--color-ink) !important; }
-[data-theme="light"] .wallet-adapter-dropdown-list-item:not([disabled]):hover { background-color: #ecfeff !important; }
-[data-theme="light"] .wallet-adapter-modal-overlay { background: rgb(15 23 42 / 0.35) !important; }
-[data-theme="light"] .wallet-adapter-modal-wrapper { background: #ffffff !important; border-color: var(--color-line); box-shadow: 0 30px 80px -24px rgb(15 23 42 / 0.35) !important; color: var(--color-ink); }
-[data-theme="light"] .wallet-adapter-modal-button-close { background: #f1f5f9 !important; }
-[data-theme="light"] .wallet-adapter-modal-button-close svg { fill: #475569; }
+[data-theme="light"] .wallet-adapter-dropdown-list-item:not([disabled]):hover { background-color: var(--color-accent-pale) !important; }
+[data-theme="light"] .wallet-adapter-modal-overlay { background: rgb(31 27 26 / 0.35) !important; }
+[data-theme="light"] .wallet-adapter-modal-wrapper { background: var(--color-surface) !important; border-color: var(--color-line); box-shadow: 0 30px 80px -24px rgb(31 27 26 / 0.35) !important; color: var(--color-ink); }
+[data-theme="light"] .wallet-adapter-modal-button-close { background: var(--color-surface-2) !important; }
+[data-theme="light"] .wallet-adapter-modal-button-close svg { fill: var(--color-muted); }
 [data-theme="light"] .wallet-adapter-modal-list .wallet-adapter-button { color: var(--color-ink) !important; }
-[data-theme="light"] .wallet-adapter-modal-list .wallet-adapter-button:not([disabled]):hover { background-color: #ecfeff !important; }
+[data-theme="light"] .wallet-adapter-modal-list .wallet-adapter-button:not([disabled]):hover { background-color: var(--color-accent-pale) !important; }
 
 /* Theme switch: colors ease for 150 ms (only while switching; never with reduced motion). */
 @media (prefers-reduced-motion: no-preference) {
@@ -1637,20 +1641,33 @@ svg.ghh-layer {
   }
 }
 
-/* Light: active menu items are deep-cyan text on a pale cyan fill. */
-[data-theme="light"] .nav-active { background: #ecfeff; color: var(--color-accent-ink); box-shadow: inset 0 0 0 1px rgb(14 116 144 / 0.22); }
-[data-theme="light"] .tab-active { background: #cffafe; box-shadow: inset 0 0 0 1px rgb(14 116 144 / 0.3); color: var(--color-accent-ink); }
+/* Light: warn text (#8F5316) on a 10% warn tint over the page is only 4.3:1. Use the soft tint
+   token instead (5.3:1) for the three warn tints the components use. */
+[data-theme="light"] .bg-warn\/10,
+[data-theme="light"] .bg-warn\/\[0\.08\],
+[data-theme="light"] .bg-warn\/\[0\.16\] { background-color: var(--color-warn-soft); }
+/* Same for ok text (#356B47) on ok/10: 4.4:1 on the raw tint, 6.0:1 on the soft token. */
+[data-theme="light"] .bg-ok\/10 { background-color: var(--color-ok-soft); }
+/* Same for bad text (#A8403C) on its tints: 4.3:1 on the raw tint, 5.2:1 on the soft token. */
+[data-theme="light"] .bg-bad\/10,
+[data-theme="light"] .bg-bad\/15,
+[data-theme="light"] .bg-bad\/\[0\.06\],
+[data-theme="light"] .bg-bad\/\[0\.14\] { background-color: var(--color-bad-soft); }
+
+/* Light: active menu items are dusk-blue text on a pale dusk fill. */
+[data-theme="light"] .nav-active { background: var(--color-accent-pale); color: var(--color-accent-ink); box-shadow: inset 0 0 0 1px rgb(74 90 117 / 0.22); }
+[data-theme="light"] .tab-active { background: #dce3ef; box-shadow: inset 0 0 0 1px rgb(74 90 117 / 0.3); color: var(--color-accent-ink); }
 /* Light: the landing picture stays dark, framed as a night window. */
 html[data-theme="light"] .hero-night {
   background: radial-gradient(120% 80% at 70% 0%, #16264a, #0b1120 70%);
   border-radius: 28px;
   padding: 14px;
-  box-shadow: 0 30px 60px -30px rgb(15 23 42 / 0.55), 0 0 0 1px rgb(15 23 42 / 0.08);
+  box-shadow: 0 30px 60px -30px rgb(31 27 26 / 0.55), 0 0 0 1px rgb(31 27 26 / 0.08);
 }
-/* Light: /stress grid icons and tank rims in deep cyan, the hit badge on a pale tint. */
-[data-theme="light"] .gh-loan .gh-loan-body { fill: rgb(8 145 178 / 0.12); stroke: #0891b2; }
-[data-theme="light"] .gh-loan .gh-loan-wheels { fill: #0891b2; }
-[data-theme="light"] .gh-tank[data-senior="1"] .gh-tank-rim { stroke: #0891b2; }
-[data-theme="light"] .gh-fx-badge-hit { color: #be123c; background: #fff1f2; border-color: rgb(190 18 60 / 0.6); box-shadow: 0 0 10px rgb(190 18 60 / 0.25); }
-[data-theme="light"] .gh-fx-smoke { background: radial-gradient(60% 70% at 30% 0%, rgb(71 85 105 / 0.16), transparent 70%), radial-gradient(50% 60% at 75% 10%, rgb(71 85 105 / 0.12), transparent 70%); background-size: 140% 100%; }
+/* Light: /stress grid icons and tank rims in dusk blue, the hit badge on a pale tint. */
+[data-theme="light"] .gh-loan .gh-loan-body { fill: rgb(107 124 152 / 0.14); stroke: #6b7c98; }
+[data-theme="light"] .gh-loan .gh-loan-wheels { fill: #5a6b88; }
+[data-theme="light"] .gh-tank[data-senior="1"] .gh-tank-rim { stroke: #6b7c98; }
+[data-theme="light"] .gh-fx-badge-hit { color: var(--color-bad); background: var(--color-bad-soft); border-color: rgb(168 64 60 / 0.6); box-shadow: 0 0 10px rgb(168 64 60 / 0.25); }
+[data-theme="light"] .gh-fx-smoke { background: radial-gradient(60% 70% at 30% 0%, rgb(94 86 83 / 0.16), transparent 70%), radial-gradient(50% 60% at 75% 10%, rgb(94 86 83 / 0.12), transparent 70%); background-size: 140% 100%; }
 [data-theme="light"] .gh-fx-cracks path { stroke: rgb(127 29 29 / 0.45); filter: none; }
