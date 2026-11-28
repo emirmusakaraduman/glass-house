@@ -401,6 +401,7 @@ programs/glasshouse/src/
 └── instructions/       One file per instruction (14)
 
 app/                    Next.js frontend: wallet adapter, listing finder, stress page
+paket/                  Hand-over package for Backend B (program sources as a zip)
 tests/                  *.test.ts (LiteSVM) and tests/localnet/ (local validator)
 scripts/                Deploy, seed, verify-devnet, stress simulation, IDL export
 deployments/            devnet.json (addresses), idl/
@@ -411,6 +412,8 @@ docs/
 ├── LEGAL.md            Legal and structural assessment
 ├── SUBMISSION.md       Submission form text, Firecrawl usage
 ├── VIDEO_PLAN.md       Demo video plan
+├── KISI2_NOTU.md       Note from Backend A to Backend B (Turkish, internal)
+├── KISI2_IMZALAR.md    Instruction signatures for Backend B (Turkish, internal)
 ├── GlassHouse_v4.pdf   Design draft (Turkish)
 └── screenshots/        App screenshots used in this README
 ```

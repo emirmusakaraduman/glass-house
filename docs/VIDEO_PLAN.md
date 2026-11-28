@@ -1,5 +1,7 @@
 # Demo video plan (target 2:40, hard limit under 3:00)
 
+> Status: the video is recorded and published: https://youtu.be/jzNA6w_HCBY. This file is kept as the plan it was recorded from.
+
 Draft for the team. Narration is about 150 words per minute, so each beat has a word budget.
 Record the screen on the live app (or `npm run dev` with `NEXT_PUBLIC_DATA_SOURCE=chain`), voice-over
 afterwards. Every claim below is something the repo actually does; if a beat does not work on the
@@ -8,7 +10,7 @@ day, cut the beat instead of faking it.
 | Time | Screen | Narration (draft) |
 |---|---|---|
 | 0:00–0:15 | Landing (`00-landing`) | "Maria earns in USDC in Panama, but local banks do not count that income. GlassHouse is a Solana credit protocol that lets her borrow against a home, funded by verified investors." |
-| 0:15–0:35 | Finder (`01`, `02`) | "Her budget gives a maximum price. The listing finder shows homes below it. Today these are labelled sample listings: the two sites we checked forbid scraping." |
+| 0:15–0:35 | Finder (`01`, `02`) | "Her budget gives a maximum price. The listing finder shows homes below it. Homes in Panama City come live through Firecrawl from one source that allows it; cars are labelled sample listings." |
 | 0:35–1:05 | Apply (`03`–`06`) | "She applies together with the seller. The 30% down payment and a 1% fee go into escrow. For the asset only a salted hash and a value band go on-chain, no name, address or listing URL; wallets and amounts are public and pseudonymous." |
 | 1:05–1:35 | Loan flow (`07`–`09`) | "An underwriter approves, anyone can fund it, because every rule is checked on-chain. The title agent confirms registration, and the loan turns Active." |
 | 1:35–1:50 | Instalment (`10`) | "She pays a 542.71 USDC instalment. Interest is split between the pool, the platform and a reserve." |

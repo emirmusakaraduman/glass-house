@@ -14,7 +14,7 @@ npm run dev            # http://localhost:3000
 ```
 
 `npm run dev` and `npm run build` first run `scripts/listing-images.ts`, which lists the photos in
-`public/listings/` (see İlan Bulucu below).
+`public/listings/` (see Listing finder below).
 
 ## Checks
 
@@ -35,7 +35,7 @@ sidebar (a bottom tab bar on phones), a top bar with the page title, and the wal
 | Route | What it shows |
 | --- | --- |
 | `/` | Hero, what's different, the home pool's live loss order, latest loans, how a loan moves, both pools side by side |
-| `/finder` | İlan Bulucu: the most you can pay from income and savings (computed in the browser), listings under it, search, filters and sorting |
+| `/finder` | Listing finder: the most you can pay from income and savings (computed in the browser), listings under it, search, filters and sorting |
 | `/apply` | Three-step application (details, financing, review and sign) with a live loan summary, total cost card and amortization table |
 | `/invest` | Investor dashboard: KPIs, pool growth chart, portfolio split, both pools with an invest dialog, your position and the withdrawal line |
 | `/transparency` | Every loan in the open: KPIs, the 3D loss stack, pool health, overdue loans anyone can flag, every loan, LTV distribution |
@@ -101,7 +101,7 @@ The addresses are public devnet accounts from `deployments/devnet.json`.
 there. With both Firecrawl URL lists empty the finder never calls Firecrawl and always shows
 **Sample data**.
 
-## İlan Bulucu (Firecrawl) and privacy
+## Listing finder (Firecrawl) and privacy
 
 - `GET /api/listings?type=house|vehicle&city=…&maxPrice=…` in `src/app/api/listings/route.ts`.
 - **Income and savings never leave the browser.** Only the asset type, city and price range reach

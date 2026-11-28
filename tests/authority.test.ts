@@ -1,16 +1,16 @@
-// Yetki testleri: yanlış imzacıyla çağrılan instruction'lar reddedilmeli ve HATA KODU net olmalı.
+// Authority tests: instructions called with the wrong signer must be rejected, with a clear error code.
 //
-// Kapsam: create_pool, fund_first_loss, approve_loan, confirm_title, record_recovery,
-//         apply_loan (satıcı == borçlu), confirm_title'ın ikinci çağrısı.
+// Scope: create_pool, fund_first_loss, approve_loan, confirm_title, record_recovery,
+//        apply_loan (seller == borrower), a second confirm_title call.
 //
-// Kurallar:
-// - Her ret testinde Anchor hata ADI ve NUMARASI birlikte kontrol edilir (`expectAnchorError`);
-//   genel "işlem başarısız" yetmez.
-// - Her ret testinin pozitif eşi vardır (doğru imzacı geçer); böylece test "hep başarısız olan
-//   bir kurulum" yüzünden yanlışlıkla yeşil olmaz.
-// - tests/helpers.ts'e dokunulmaz. Bu dosyaya özel yardımcılar aşağıda.
-// - Kişi 1'in instruction'larından IDL'de henüz olmayan çıkarsa ilgili testi `it.skip` yapıp
-//   başına `TODO(Kişi1)` yazın. Şu an hepsi IDL'de, hiçbiri skip değil.
+// Rules:
+// - Every rejection test checks the Anchor error NAME and NUMBER together (`expectAnchorError`);
+//   a generic "transaction failed" is not enough.
+// - Every rejection test has a positive twin (the right signer passes), so a test cannot turn green
+//   by accident because of a setup that always fails.
+// - tests/helpers.ts is not touched. Helpers specific to this file are below.
+// - If an instruction is missing from the IDL, mark its test `it.skip` and prefix it with
+//   `TODO(backend-a)`. Right now all of them are in the IDL and none is skipped.
 
 import { expect } from "chai";
 import { BN } from "@coral-xyz/anchor";
