@@ -472,7 +472,7 @@ Future work: daily interest accrual, a per-period withdrawal gate, a Token-2022 
 
 **Before the hackathon** the team worked on the idea: research on the problem and the market, work on the architecture, a design draft ([docs/GlassHouse_v4.pdf](docs/GlassHouse_v4.pdf), PDF created 26 November 2026, 17:58 UTC+3, in Turkish), and the split of tasks between the three of us.
 
-**Repository history.** The history of this repository starts on 27 November 2026 at 13:51 and has no earlier commits; all commits are dated 27–28 November 2026. That first commit already contained the program core and its tests. The history covers the Anchor program, its tests, the deploy and seed scripts, the devnet deployment, the Next.js frontend and listing finder, the stress simulation, the pitch deck and the documentation.
+**Repository history.** The history of this repository starts on 27 November 2026 at 13:51 and has no earlier commits; all commits are dated 27–29 November 2026. That first commit already contained the program core and its tests. The history covers the Anchor program, its tests, the deploy and seed scripts, the devnet deployment, the Next.js frontend and listing finder, the stress simulation, the pitch deck and the documentation.
 
 ## AI use
 
