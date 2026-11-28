@@ -24,7 +24,7 @@ export function TotalCostCard({ price, downPayment, pool }: { price: number; dow
     <div className="space-y-3">
       <div>
         <div className="dense text-[13px] text-muted">Monthly installment, fixed</div>
-        <div className="display num text-gradient mt-1 text-[44px] drop-shadow-[0_6px_24px_rgb(0_210_255/calc(0.45*var(--glow)))]">{usd(c.installment, { cents: true })}</div>
+        <div className="display num text-gradient mt-1 text-[44px] drop-shadow-[0_6px_24px_rgb(var(--accent-rgb)/calc(0.45*var(--glow)))]">{usd(c.installment, { cents: true })}</div>
         <p className="mt-1 text-sm text-muted">
           First month: {usd(c.firstMonthInterest, { cents: true })} interest, {usd(c.firstMonthPrincipal, { cents: true })} principal
         </p>

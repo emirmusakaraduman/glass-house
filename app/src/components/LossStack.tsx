@@ -41,7 +41,7 @@ export function LossStack({ layers, caption }: { layers: LossLayer[]; caption?: 
                   className={cx(
                     "relative overflow-hidden rounded-[8px] border backdrop-blur",
                     l.senior
-                      ? "h-6 border-[var(--stack-edge)] bg-[image:var(--stack-senior)] shadow-[0_0_18px_-4px_rgb(0_210_255/calc(0.6*var(--glow)))]"
+                      ? "h-6 border-[var(--stack-edge)] bg-[image:var(--stack-senior)] shadow-[0_0_18px_-4px_rgb(var(--accent-rgb)/calc(0.6*var(--glow)))]"
                       : "h-4 border-[var(--stack-edge-soft)] bg-[image:var(--stack-layer)]",
                   )}
                   role="img"

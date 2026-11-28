@@ -20,7 +20,7 @@ function Face({ style, used, className }: { style: CSSProperties; used: number; 
   return (
     <div
       className={cx(
-        "absolute left-0 top-0 overflow-hidden border border-[var(--stack-edge-strong)] bg-[image:var(--stack-face)] shadow-[inset_0_0_18px_rgb(0_210_255/calc(0.35*var(--glow))),0_0_16px_rgb(0_210_255/calc(0.35*var(--glow)))]",
+        "absolute left-0 top-0 overflow-hidden border border-[var(--stack-edge-strong)] bg-[image:var(--stack-face)] shadow-[inset_0_0_18px_rgb(var(--accent-rgb)/calc(0.35*var(--glow))),0_0_16px_rgb(var(--accent-rgb)/calc(0.35*var(--glow)))]",
         className,
       )}
       style={style}

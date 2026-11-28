@@ -24,9 +24,10 @@ const SOLID_PATH =
   "L3.5 11.7 L3.5 18.5 L11 18.5 L11 15.5 L8 15.5 L8 12.5 L14.5 12.5 L14.5 22 L0 22 Z M20 13.5 L28 13.5 L28 11.2 L20 6.2 Z";
 const SOLID_BOX = { w: 32, h: 22 };
 
-export const BRAND_CYAN = "#00D2FF";
-const BRAND_CYAN_LIGHT = "#7BE8FF";
-const BRAND_HIGHLIGHT = "#E0F7FF";
+// Silver dusk blue: the glass mark's gradient (dusk to light dusk), its inner light and its glow.
+export const BRAND_CYAN = "#6B7C98";
+const BRAND_CYAN_LIGHT = "#A9BADA";
+const BRAND_HIGHLIGHT = "#ECEEF3";
 
 export type LogoMarkVariant = "glass" | "solid";
 
@@ -46,7 +47,7 @@ export function LogoMark({ size = 32, variant, title, className }: { size?: numb
   const v: LogoMarkVariant = variant ?? (size <= 24 ? "solid" : "glass");
   const a11y = title ? { role: "img", "aria-label": title } : { "aria-hidden": true as const };
 
-  // The solid cut: one color, #00D2FF on dark and #0E7490 on light (--logo-solid-color in globals.css).
+  // The solid cut: one color, --logo-solid-color in globals.css.
   const solid = (style?: React.CSSProperties, label = a11y) => (
     <svg viewBox={`0 0 ${SOLID_BOX.w} ${SOLID_BOX.h}`} width={size} height={size / MARK_RATIO.solid} className={cx("shrink-0", className)} style={style} {...label}>
       <path d={SOLID_PATH} fill="var(--logo-solid-color)" fillRule="evenodd" />
@@ -65,7 +66,7 @@ export function LogoMark({ size = 32, variant, title, className }: { size?: numb
       viewBox={`${GLASS_BOX.x} ${GLASS_BOX.y} ${GLASS_BOX.w} ${GLASS_BOX.h}`}
       width={size}
       height={size / MARK_RATIO.glass}
-      className={cx("shrink-0 overflow-visible drop-shadow-[0_0_6px_rgb(0_210_255/0.35)]", className)}
+      className={cx("shrink-0 overflow-visible drop-shadow-[0_0_6px_rgb(107_124_152/0.45)]", className)}
       {...a11y}
     >
       <defs>

@@ -160,5 +160,5 @@ Screenshots use mock data and reduced motion.
 ## Stack
 
 Next.js 16 (App Router), React 19, Tailwind CSS v4, Solana wallet adapter (Wallet Standard
-discovery), Recharts, lucide-react. Plus Jakarta Sans is the only typeface. Playwright is a dev-only
+discovery), Recharts, lucide-react. Typefaces: Albert Sans (headings) and Hanken Grotesk (body). Playwright is a dev-only
 tool for the screenshot script.

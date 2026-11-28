@@ -32,7 +32,7 @@ function Placeholder({ id, type, kind }: { id: string; type: "house" | "vehicle"
   const light = useTheme().theme === "light";
   const c = light
     ? { bg0: `hsl(${hue} 70% 96%)`, bg1: `hsl(${hue + 18} 55% 88%)`, glow: `hsl(${hue + 8} 80% 70%)`, line0: "#0e7490", line1: lit(1) ? "#4f46e5" : "#0891b2", sky: "#0f172a", glass: "#0891b2", lamp: "#f59e0b", wheel: `hsl(${hue} 30% 28%)`, beam: "#f59e0b" }
-    : { bg0: `hsl(${hue} 55% 9%)`, bg1: `hsl(${hue + 18} 60% 16%)`, glow: `hsl(${hue + 8} 85% 62%)`, line0: "#e0f7ff", line1: lit(1) ? "#a5b4fc" : "#7de6ff", sky: "#ffffff", glass: "#7de6ff", lamp: "#fcd34d", wheel: `hsl(${hue} 55% 9%)`, beam: "#fde68a" };
+    : { bg0: `hsl(${hue + 24} 14% 9%)`, bg1: `hsl(${hue + 30} 18% 15%)`, glow: `hsl(${hue + 26} 28% 58%)`, line0: "#dce3ef", line1: lit(1) ? "#cdbfb5" : "#a9bada", sky: "#e9e6e7", glass: "#a9bada", lamp: "#e3c9a0", wheel: `hsl(${hue + 24} 14% 8%)`, beam: "#e3c9a0" };
 
   return (
     <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
