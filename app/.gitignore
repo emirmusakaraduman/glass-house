@@ -7,3 +7,5 @@ out
 next-env.d.ts
 .vercel
 .DS_Store
+# Written by `next dev` on every run (Next.js agent notes); not part of the project.
+/AGENTS.md
