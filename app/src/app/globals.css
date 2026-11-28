@@ -1658,13 +1658,14 @@ svg.ghh-layer {
 [data-theme="light"] .nav-active { background: var(--color-accent-pale); color: var(--color-accent-ink); box-shadow: inset 0 0 0 1px rgb(74 90 117 / 0.22); }
 [data-theme="light"] .tab-active { background: #dce3ef; box-shadow: inset 0 0 0 1px rgb(74 90 117 / 0.3); color: var(--color-accent-ink); }
 /* Light: the landing picture stays dark, framed as a night window. */
-/* The dark panel is a ::before layer whose edges and corners fade into the light page (a feathered
-   mask instead of a hard rounded rectangle). The picture, replay button and chips sit above it and
-   are not masked. */
+/* The dark panel is a ::before layer: big rounded corners, a slightly lighter dusk navy, and a soft
+   light halo around it (a bright rim plus a glow in the page color) so the dark window melts into the
+   light page without blur. A fading mask was tried and read as a grey smudge. The picture, replay
+   button and chips sit above this layer. */
 html[data-theme="light"] .hero-night {
   isolation: isolate;
   background: none;
-  border-radius: 28px;
+  border-radius: 36px;
   padding: 14px;
 }
 html[data-theme="light"] .hero-night::before {
@@ -1672,17 +1673,14 @@ html[data-theme="light"] .hero-night::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: 28px;
+  border-radius: 36px;
   pointer-events: none;
-  background: radial-gradient(120% 80% at 70% 0%, #16264a, #0b1120 70%);
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0, #000 13%, #000 87%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 17%, #000 83%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0, #000 13%, #000 87%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 17%, #000 83%, transparent 100%);
-  mask-composite: intersect;
+  background: radial-gradient(120% 90% at 70% 0%, #27365a, #121b33 72%);
+  box-shadow:
+    0 0 0 1px rgb(250 249 249 / 0.7),
+    0 0 0 7px rgb(250 249 249 / 0.35),
+    0 0 46px 8px rgb(250 249 249 / 0.75),
+    0 40px 80px -40px rgb(31 27 26 / 0.42);
 }
 /* Light: /stress grid icons and tank rims in dusk blue, the hit badge on a pale tint. */
 [data-theme="light"] .gh-loan .gh-loan-body { fill: rgb(107 124 152 / 0.14); stroke: #6b7c98; }
