@@ -128,7 +128,7 @@ app/              Next.js frontend (wallet adapter, listing finder, stress page)
 tests/            *.test.ts (LiteSVM)       tests/localnet/  (local validator)
 scripts/          deploy, seed, verify-devnet, stress simulation, IDL export
 deployments/      devnet.json (addresses), idl/
-docs/             STATE.md  DEPLOY.md  LEGAL.md  SUBMISSION.md  VIDEO_PLAN.md
+docs/             STATE.md  DEPLOY.md  LEGAL.md  SUBMISSION.md  VIDEO_PLAN.md  GlassHouse_v4.pdf
 ```
 
 ### Math and units
@@ -290,7 +290,8 @@ licensed-lender and SPV integration, formal verification and an independent audi
 ## Built before vs during the hackathon
 
 **Before the hackathon** the team worked on the idea: research on the problem and the market, work
-on the architecture, a design draft, and the split of tasks between the three of us.
+on the architecture, a design draft ([docs/GlassHouse_v4.pdf](docs/GlassHouse_v4.pdf), PDF created
+26 November 2026, 17:58 UTC+3, in Turkish), and the split of tasks between the three of us.
 
 **Repository history.** The history of this repository starts on 27 November 2026 at 13:51 and has
 no earlier commits; all commits are dated 27–28 November 2026. That first commit already contained
