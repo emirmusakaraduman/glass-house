@@ -51,7 +51,7 @@ export function WalletCard() {
         </span>
       </div>
       <div className="mt-2 flex items-baseline gap-1.5">
-        <span className="num text-xl font-extrabold tracking-tight">{balance === null || !actor ? "–" : num(balance, 2)}</span>
+        <span className="num metric text-xl tracking-tight">{balance === null || !actor ? "–" : num(balance, 2)}</span>
         <span className="text-[13px] font-semibold text-muted">{unit}</span>
       </div>
       <div className="mt-1.5 flex items-center gap-1.5 text-[13px]">

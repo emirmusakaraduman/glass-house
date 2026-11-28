@@ -1,13 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cx } from "../ui";
 import { LogoMark } from "./LogoMark";
 
 // The full logo: GH emblem plus the "GLASS HOUSE" wordmark (GLASS 700, HOUSE 300, uppercase,
-// 0.2em tracking) in Albert Sans, the app's heading font.
+// 0.2em tracking) in the heading font. On the dark theme the emblem is a crystal-glass picture with champagne
+// edges (public/brand/glasshouse-mark-gold.png, transparent background); on the light theme it is the solid
+// navy vector mark, because gold light would vanish on ivory.
 
 const SIZES = {
-  sm: { mark: 24, text: "text-[12px]", gap: "gap-2" },
-  md: { mark: 36, text: "text-[13px] sm:text-[15px]", gap: "gap-2.5" },
+  sm: { mark: 28, text: "text-[12px]", gap: "gap-2" },
+  md: { mark: 46, text: "text-[13px] sm:text-[15px]", gap: "gap-2.5" },
   lg: { mark: 56, text: "text-[22px]", gap: "gap-3.5" },
 } as const;
 
@@ -30,7 +33,10 @@ export function Logo({
   const s = SIZES[size];
   const body = (
     <>
-      <LogoMark size={s.mark} />
+      <Image src="/brand/glasshouse-mark-gold.png" alt="" width={s.mark} height={Math.round(s.mark / 1.557)} className="logo-dark-only shrink-0" style={{ width: s.mark, height: "auto" }} priority />
+      <span className="logo-light-only shrink-0">
+        <LogoMark size={s.mark} />
+      </span>
       {markOnly ? null : (
         <span
           aria-hidden

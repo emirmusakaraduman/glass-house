@@ -36,7 +36,7 @@ export function MarketingNav() {
                 href={l.href}
                 aria-current={active ? "page" : undefined}
                 className={cx(
-                  "rounded-full px-4 py-1.5 text-[14.5px] font-medium transition-colors",
+                  "rounded-full px-4 py-1.5 text-[14.5px] font-semibold transition-colors",
                   active ? "nav-active bg-haze/[0.1] text-ink shadow-[inset_0_1px_0_rgb(var(--haze-rgb)/0.12),0_0_0_1px_rgb(var(--accent-light-rgb)/calc(0.3*var(--glow)))]" : "text-muted hover:text-ink",
                 )}
               >

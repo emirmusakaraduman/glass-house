@@ -82,7 +82,10 @@ export default function Home() {
           </span>
 
           <h1 className="mt-6">
-            <span className="hero-wordmark display block text-[56px] sm:text-[88px] lg:text-[76px] xl:text-[96px]">GlassHouse</span>
+            <div className="wordmark-img pointer-events-none relative z-10 -ml-[3%] mb-2 lg:-ml-[9%] w-full max-w-[560px] lg:w-[112%] lg:max-w-[680px]">
+              <Image src="/brand/glasshouse-wordmark-glass.png" alt="GlassHouse" width={948} height={208} priority sizes="(min-width: 1024px) 680px, 100vw" className="logo-dark-only h-auto w-full" />
+              <Image src="/brand/glasshouse-wordmark-ivory2.png" alt="GlassHouse" width={945} height={218} priority sizes="(min-width: 1024px) 680px, 100vw" className="logo-light-only h-auto w-full" />
+            </div>
             <span className="display mt-3 block max-w-[16ch] text-[30px] text-ink sm:text-[40px]">Transparent home and car loans on Solana</span>
           </h1>
           <p className="mt-6 max-w-[48ch] text-[18px] leading-relaxed text-muted">
@@ -108,7 +111,7 @@ export default function Home() {
             <li key={f.title} className="flex items-start gap-3.5 p-4 sm:p-5">
               <IconBadge icon={f.icon} />
               <div className="min-w-0">
-                <h2 className="text-[15px] font-bold">{f.title}</h2>
+                <h2 className="text-[15px]">{f.title}</h2>
                 <p className="mt-1 text-[14px] leading-snug text-muted">{f.body}</p>
               </div>
             </li>
@@ -280,7 +283,8 @@ function HeroVisual() {
   ];
 
   return (
-    <figure data-theme="dark" className="hero-night relative mx-auto mt-6 w-full max-w-[720px] lg:mt-0">
+    <>
+    <figure data-theme="dark" className="hero-night logo-dark-only relative mx-auto mt-6 w-full max-w-[720px] lg:mt-0">
       <GlassHouseHero>
         {/* Below lg: one row of three compact chips under the picture. lg and up: floating around it. */}
         <ul role="list" className="mt-5 grid grid-cols-3 gap-2 lg:mt-0 lg:block">
@@ -305,5 +309,10 @@ function HeroVisual() {
       </GlassHouseHero>
       <figcaption className="sr-only">Pool rules shown next to the picture come from the program parameters.</figcaption>
     </figure>
+    {/* Light theme: the daytime picture, chips included (a still image, no animation). */}
+    <figure className="hero-ivory logo-light-only relative mx-auto mt-6 w-full max-w-[720px] lg:mt-0">
+      <Image src="/hero/glasshouse-hero-ivory.png" alt="A glass house with a dark car in front. Labels: fixed rate on home loans, minimum down payment, built on Solana." width={980} height={620} priority sizes="(min-width: 1024px) 720px, 100vw" className="h-auto w-full" />
+    </figure>
+    </>
   );
 }

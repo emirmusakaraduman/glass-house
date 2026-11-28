@@ -69,8 +69,8 @@ export const HOUSE_DETAIL: Stroke[] = [
 /** Car outlines (drawn with the house, then lifted onto the car layer). */
 export const CAR_LINES: Stroke[] = [
   {
-    d: "M458 441 L457 420 Q458 405 467 397 Q500 384 535 374 L552 368 Q580 358 615 354 Q648 350 682 356 Q700 362 706 370 Q725 382 737 397 Q745 408 745 425 L744 437 Q741 445 733 446",
-    note: "car body silhouette, nose to tail",
+    d: "M458 441 C458 438 457 426 457 420 C457 414 458 411 459 407 C460 403 459 401 465 398 C471 395 486 391 497 388 C508 385 518 382 530 378 C542 374 558 368 570 364 C582 360 591 359 603 357 C616 355 631 354 643 354 C656 354 667 354 677 357 C687 360 696 365 703 371 C711 377 718 386 723 392 C729 398 734 404 737 410 C739 416 740 424 740 430 C740 436 736 442 735 445",
+    note: "car body silhouette, nose to tail (traced to hug the photo: hood and roof sit on the paint, not above it)",
   },
   { d: "M458 441 Q480 452 507 455 L596 461 M640 452 L716 443", note: "car underside and sill" },
   { d: "M548 372 L585 360 L640 355 L650 380 L600 382 Z M655 358 L690 360 L707 372 L700 378 L660 380 Z", note: "window line: windshield and side window" },

@@ -24,10 +24,10 @@ const SOLID_PATH =
   "L3.5 11.7 L3.5 18.5 L11 18.5 L11 15.5 L8 15.5 L8 12.5 L14.5 12.5 L14.5 22 L0 22 Z M20 13.5 L28 13.5 L28 11.2 L20 6.2 Z";
 const SOLID_BOX = { w: 32, h: 22 };
 
-// Silver dusk blue: the glass mark's gradient (dusk to light dusk), its inner light and its glow.
-export const BRAND_CYAN = "#6B7C98";
-const BRAND_CYAN_LIGHT = "#A9BADA";
-const BRAND_HIGHLIGHT = "#ECEEF3";
+// Champagne gold: the glass mark's gradient (dusk to light dusk), its inner light and its glow.
+export const BRAND_CYAN = "#C6A66B";
+const BRAND_CYAN_LIGHT = "#DCC592";
+const BRAND_HIGHLIGHT = "#F4F1E9";
 
 export type LogoMarkVariant = "glass" | "solid";
 
@@ -66,7 +66,7 @@ export function LogoMark({ size = 32, variant, title, className }: { size?: numb
       viewBox={`${GLASS_BOX.x} ${GLASS_BOX.y} ${GLASS_BOX.w} ${GLASS_BOX.h}`}
       width={size}
       height={size / MARK_RATIO.glass}
-      className={cx("shrink-0 overflow-visible drop-shadow-[0_0_6px_rgb(107_124_152/0.45)]", className)}
+      className={cx("shrink-0 overflow-visible drop-shadow-[0_0_6px_rgb(198_166_107/0.4)]", className)}
       {...a11y}
     >
       <defs>

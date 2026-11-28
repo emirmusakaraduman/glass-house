@@ -22,7 +22,7 @@ function seedOf(id: string) {
 /** Night-time line drawing on a navy-cyan gradient. Hue, light angle and details vary per listing id. */
 function Placeholder({ id, type, kind }: { id: string; type: "house" | "vehicle"; kind: "house" | "tower" | "sedan" | "tall" }) {
   const s = seedOf(id);
-  const hue = 192 + (s % 34); // cyan to blue
+  const hue = 208 + (s % 24); // steel blue
   const angle = 20 + ((s >>> 6) % 50);
   const gx = 30 + ((s >>> 12) % 40);
   const lit = (n: number) => ((s >>> (n + 3)) & 1) === 1;
@@ -31,8 +31,8 @@ function Placeholder({ id, type, kind }: { id: string; type: "house" | "vehicle"
   // Night scene on dark, a pale day scene on light; lines and windows follow the theme.
   const light = useTheme().theme === "light";
   const c = light
-    ? { bg0: `hsl(${hue} 70% 96%)`, bg1: `hsl(${hue + 18} 55% 88%)`, glow: `hsl(${hue + 8} 80% 70%)`, line0: "#0e7490", line1: lit(1) ? "#4f46e5" : "#0891b2", sky: "#0f172a", glass: "#0891b2", lamp: "#f59e0b", wheel: `hsl(${hue} 30% 28%)`, beam: "#f59e0b" }
-    : { bg0: `hsl(${hue + 24} 14% 9%)`, bg1: `hsl(${hue + 30} 18% 15%)`, glow: `hsl(${hue + 26} 28% 58%)`, line0: "#dce3ef", line1: lit(1) ? "#cdbfb5" : "#a9bada", sky: "#e9e6e7", glass: "#a9bada", lamp: "#e3c9a0", wheel: `hsl(${hue + 24} 14% 8%)`, beam: "#e3c9a0" };
+    ? { bg0: `hsl(${hue} 70% 96%)`, bg1: `hsl(${hue + 18} 55% 88%)`, glow: `hsl(${hue + 8} 80% 70%)`, line0: "#527d96", line1: lit(1) ? "#9a7b3c" : "#527d96", sky: "#101c2c", glass: "#527d96", lamp: "#c6a66b", wheel: `hsl(${hue} 30% 28%)`, beam: "#c6a66b" }
+    : { bg0: `hsl(${hue + 24} 14% 9%)`, bg1: `hsl(${hue + 30} 18% 15%)`, glow: `hsl(${hue + 26} 28% 58%)`, line0: "#e3ebf2", line1: lit(1) ? "#c6a66b" : "#7fa6bf", sky: "#f4f1e9", glass: "#7fa6bf", lamp: "#dcc592", wheel: `hsl(${hue + 24} 14% 8%)`, beam: "#dcc592" };
 
   return (
     <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
@@ -177,8 +177,8 @@ export function ListingCard({ listing, maxPrice, onApply }: { listing: ListingWi
             <span className="font-normal text-muted">· fetched {fetched}</span>
           </p>
         ) : null}
-        <div className="num text-[26px] font-extrabold leading-none tracking-tight">{usd(listing.price)}</div>
-        <h3 className="mt-2 text-[15px] font-semibold leading-snug">{listing.title}</h3>
+        <div className="num metric text-[26px] leading-none tracking-tight">{usd(listing.price)}</div>
+        <h3 className="mt-2 text-[15px] leading-snug">{listing.title}</h3>
         {place ? (
           <p className="mt-1 inline-flex items-center gap-1 text-sm text-muted">
             <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />

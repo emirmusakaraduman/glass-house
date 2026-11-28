@@ -8,26 +8,25 @@ Anchor IDL lands. Product source of truth: the v4 design PDF (kept outside the r
 
 - The design mockup (kept outside the repo) is a layout reference only: its colors (purple) are no longer the
   target, its text is Turkish and its numbers are made up (see below).
-- Palette (tokens in `src/app/globals.css`; use tokens and classes, never hard-coded colors):
-  - Background `#0B1120` (`frost`). Glass surfaces `#131C31` at about 70% with backdrop blur
-    (`pane`, `surface`, `night` for solid), 1px white/10 edge, edge turns `#00D2FF`/40 on hover.
-  - Cyan accent `#00D2FF` (`accent`, also `steel` for links/edges): icons, active tabs and menu items,
-    links, focus ring, glows, the main chart series, gradient headlines (`#00D2FF` to `#E0F7FF`).
-  - Gold `#F59E0B` (`gold`, hover `#FBBF24`): ONLY the one main action button per screen
-    (`Button` default variant = `btn-gold`, navy `#0B1120` text, never white) and at most one key
-    figure per page (the finder's "most you can pay"). Gold is never used in charts. Other strong
-    actions use `variant="accent"`; secondary ones `quiet` (glass with a cyan edge). The wallet
-    button is quiet, not gold.
-  - Text: primary `#F1F5F9` (`ink`), secondary `rgb(203 213 225 / 0.7)` (`muted`).
-  - Status: ok `#34D399`; warn `#FB923C` (orange) and every warn badge or note carries an
-    `AlertTriangle` icon; bad `#F43F5E` for borders, fills, dots and the loss hatch, with red text in
-    `bad-fg` `#FB7185` (plain `#F43F5E` text is only 4.2:1 on its own tint; this exception to the
-    palette is approved).
-  - Charts: home pool `#00D2FF`, car pool `#818CF8` (`indigo`), consistently in every chart and legend
-    (`CHART.home`, `CHART.car` in `src/components/chartTheme.ts`).
-- Glassmorphism cards, soft cyan glow, background glows in cyan and deep blue only.
-- Older task prompts may say 'violet' or 'purple'. Read that as the cyan accent (#00D2FF); if it refers
-  to the main action button, read it as gold (#F59E0B).
+- Palette: Midnight Luxury (tokens in `src/app/globals.css`; use tokens and classes, never hard-coded colors).
+  Brand: Midnight Navy `#101C2C`, Deep Blue `#1B2D45`, Champagne Gold `#C6A66B`, Soft Ivory `#F4F1E9`,
+  White `#FFFFFF`, Cool Gray `#A7B0BC`, Graphite `#303B49`. Status: success `#43866A`, warning `#C6A66B`,
+  error `#C65D5D`, info `#527D96`.
+  - Dark: page Midnight Navy (`frost`), glass surfaces Deep Blue at about 70% (`pane`, `surface`, `night` for
+    solid), Graphite edge, champagne edge on hover. Light: page Ivory, cards White, navy text.
+  - Champagne (`accent`, also `steel` for links/edges; deep gold `#7A5F27` as text on light): icons, active tabs
+    and menu items, links, focus ring.
+  - Main action (`gold` token, `Button` default variant = `btn-gold`): champagne fill with navy text. One per
+    screen. Other strong actions `variant="accent"`; secondary `quiet`. Wallet button is quiet.
+  - Key figure: at most one `text-gold-gradient` figure per page (the finder's "most you can pay").
+  - Text: `ink` (ivory on dark, navy on light), `muted` Cool Gray on dark, `#5A6574` on light (Cool Gray is too
+    pale for text on light).
+  - Status: ok / warn / bad-fg are lightened or darkened per theme for text contrast; official hexes are used for
+    fills, dots, borders and the loss hatch. Every warn badge or note carries an `AlertTriangle` icon.
+  - Charts: home pool info blue, car pool champagne (`CHART.home`, `CHART.car` in `src/components/chartTheme.ts`).
+- Surfaces are solid-looking with subtle edges; glows are low (`--glow`), no neon.
+- Older task prompts may say 'violet', 'purple', 'cyan' or 'sage'. Read that as the champagne accent. Run
+  `npm run check:contrast` after changing a token.
 
 ## Copy
 

@@ -1,65 +1,66 @@
 @import "tailwindcss";
 
 /*
-  GlassHouse visual system, dark mode: the "dusk" palette
-  Palette: Mist #E9E6E7, Umber #5E5653, Slate #7B7F8A, Taupe #AB978C, Dusk #6B7C98.
-  - Page #171413 (warm near-black). Glass surfaces #221E1C at 70% with blur, 1px mist/10 edge,
-    a thin highlight on top; hover turns the edge dusk (#6B7C98 at 55%).
-  - Dusk #6B7C98 (accent) is for fills, tints, edges, glows and the focus ring only. It is 4.3:1 on
-    the page, so it never carries small text; text, links and icons use light dusk #A9BADA
-    (steel / accent-ink, 9.4:1 on the page, 8.4:1 on glass). Selected chips: mist on deep dusk
-    #4A5A75 (5.6:1).
-  - Taupe #AB978C is the one main action on a screen (gold token) with #171413 text: 6.6:1, 8.9:1 on
-    the #C2B1A7 hover. Also the one key figure (taupe to #CDBFB5 gradient). Never in charts.
-  - Charts: home pool #8A9DC0, car pool #CDBFB5.
-  - Text on the page / on glass: ink #E9E6E7 14.8:1 / 13.3:1, muted #A2A3AB 7.3:1 / 6.6:1.
-  - Loan health: ok #8DBF9A 8.8:1, warn #D9A066 8.0:1 (always with an AlertTriangle), red text
-    bad-fg #E8908B 7.7:1; bad #D9726E (5.7:1) for borders, fills, dots and the loss hatch.
-    Soft badge backgrounds are the same colors at 12%.
-  - The /stress collapse effects (fire, cracks, vignette) stay vivid red on purpose.
-  - Light mode has its own values under [data-theme="light"] and is not affected by this palette.
+  GlassHouse visual system: Midnight Luxury
+  Brand: Midnight Navy #101C2C, Deep Blue #1B2D45, Champagne Gold #C6A66B, Soft Ivory #F4F1E9,
+  White #FFFFFF, Cool Gray #A7B0BC, Graphite #303B49. Status: success #43866A, warning #C6A66B,
+  error #C65D5D, info #527D96.
+  - Dark: page Midnight Navy, surfaces Deep Blue at 70% with a Graphite edge, ivory text.
+    Champagne is the one accent: main button, active states, focus ring, links (6.4:1 on a card).
+  - Light: page Ivory, cards White, headings Midnight Navy. Gold is only 2.2:1 on ivory, so gold
+    TEXT on light is a deep gold #7A5F27 (5.4:1); gold FILLS (buttons) stay #C6A66B with navy text (7.5:1).
+  - Cool Gray #A7B0BC is the secondary text on dark (6.8:1 on a card). On light it is too pale for text
+    (2.2:1), so light secondary text is #5A6574 (5.4:1) and Cool Gray is decorative there.
+  - Graphite #303B49 is the dark-mode border and divider.
+  - Charts: home pool info blue (dark #7FA6BF, light #527D96), car pool champagne (dark #C6A66B,
+    light #9A7B3C). Loss stacks and stress tanks use info blue.
+  - Status text on dark / light: ok #7AC9A2 / #2F6F55, warn #D4B67E / #7A5F27, bad-fg #F0A0A0 / #A94444.
+    The official #43866A, #C6A66B and #C65D5D stay for fills, dots, borders and the loss hatch.
   - Token names (ink, muted, steel, frost, night, gold) are kept so every screen picks up the palette:
       ink = primary text, muted = secondary text, steel = accent text (links, edges),
       frost = page background, night = solid surface, gold = main action.
+  Run `npm run check:contrast` after changing any value here.
 */
 
 @theme {
-  --color-frost: #171413;
-  --color-night: #221e1c;
-  --color-surface: #221e1c;
-  --color-ink: #e9e6e7;
-  --color-muted: #a2a3ab;
-  --color-steel: #a9bada;
-  --color-steel-soft: #7b7f8a;
+  --color-frost: #101c2c;
+  --color-night: #1b2d45;
+  --color-surface: #1b2d45;
+  --color-ink: #f4f1e9;
+  --color-muted: #a7b0bc;
+  --color-steel: #c6a66b;
+  --color-steel-soft: #a7b0bc;
 
-  --color-accent: #6b7c98;
-  --color-accent-light: #a9bada;
-  --color-accent-deep: #4a5a75;
-  --color-accent-pale: #dce3ef;
-  --color-gold: #ab978c;
-  --color-gold-hover: #c2b1a7;
-  --color-indigo: #cdbfb5;
+  --color-accent: #c6a66b;
+  --color-accent-light: #dcc592;
+  --color-accent-deep: #7a5f27;
+  --color-accent-pale: #f3ecdb;
+  --color-gold: #c6a66b;
+  --color-gold-hover: #d4b87f;
+  --color-champagne: #c6a66b;
+  --color-indigo: #c6a66b;
+  --color-info: #7fa6bf;
 
-  --color-ok: #8dbf9a;
-  --color-warn: #d9a066;
-  --color-bad: #d9726e;
-  --color-bad-fg: #e8908b;
+  --color-ok: #7ac9a2;
+  --color-warn: #d4b67e;
+  --color-bad: #cd6767;
+  --color-bad-fg: #f0a0a0;
 
   /* Semantic tokens (light values live under [data-theme="light"]). */
-  --color-haze: #e9e6e7; /* overlays: bg-haze/[0.04], border-haze/10 (mist in dark, slate in light) */
-  --color-line: rgb(233 230 231 / 0.1); /* card and input edges */
-  --color-line-hover: rgb(107 124 152 / 0.55);
-  --color-surface-2: rgb(233 230 231 / 0.05); /* inner boxes, inputs */
-  --color-accent-ink: #a9bada; /* accent text, icons, links, active menu items */
-  --color-gold-ink: #171413; /* text on the main (gold token) button */
-  --color-ok-soft: rgb(141 191 154 / 0.12);
-  --color-warn-soft: rgb(217 160 102 / 0.12);
-  --color-bad-soft: rgb(217 114 110 / 0.12);
-  --color-chart-home: #8a9dc0;
-  --color-chart-car: #cdbfb5;
-  --color-chart-grid: rgb(233 230 231 / 0.06);
-  --color-liquid-top: #a9bada; /* stress tanks */
-  --color-liquid-bottom: #4a5a75;
+  --color-haze: #f4f1e9; /* overlays: bg-haze/[0.04], border-haze/10 (ivory in dark, navy in light) */
+  --color-line: #303b49; /* card and input edges (Graphite) */
+  --color-line-hover: rgb(198 166 107 / 0.55);
+  --color-surface-2: rgb(244 241 233 / 0.05); /* inner boxes, inputs */
+  --color-accent-ink: #c6a66b; /* accent text, icons, links, active menu items */
+  --color-gold-ink: #101c2c; /* text on the main (gold token) button */
+  --color-ok-soft: rgb(122 201 162 / 0.12);
+  --color-warn-soft: rgb(212 182 126 / 0.12);
+  --color-bad-soft: rgb(205 103 103 / 0.14);
+  --color-chart-home: #7fa6bf;
+  --color-chart-car: #c6a66b;
+  --color-chart-grid: rgb(244 241 233 / 0.07);
+  --color-liquid-top: #7fa6bf; /* stress tanks */
+  --color-liquid-bottom: #2e4a6b;
 
   --radius-card: 20px;
   --radius-inner: 12px;
@@ -74,32 +75,34 @@
 */
 :root,
 [data-theme="dark"] {
-  --haze-rgb: 233 230 231;
-  --glass-rgb: 34 30 28;
-  --frost-rgb: 23 20 19;
+  --haze-rgb: 244 241 233;
+  --glass-rgb: 27 45 69;
+  --frost-rgb: 16 28 44;
   /* Channels for glows and tints written as rgb(var(--x-rgb) / a). */
-  --accent-rgb: 107 124 152;
-  --accent-light-rgb: 169 186 218;
-  --gold-rgb: 171 151 140;
-  --ok-rgb: 141 191 154;
-  --warn-rgb: 217 160 102;
-  --bad-rgb: 217 114 110;
-  --indigo-rgb: 205 191 181;
-  /* Multiplies every accent glow and tint. */
-  --glow: 0.7;
+  --accent-rgb: 198 166 107;
+  --accent-light-rgb: 220 197 146;
+  --gold-rgb: 198 166 107;
+  --champagne-rgb: 198 166 107;
+  --ok-rgb: 122 201 162;
+  --warn-rgb: 212 182 126;
+  --bad-rgb: 205 103 103;
+  --indigo-rgb: 198 166 107;
+  --info-rgb: 127 166 191;
+  /* Multiplies every accent glow and tint (kept low: no neon). */
+  --glow: 0.45;
   --shadow-card: 0 0 #0000;
   /* Loss stacks (LossStack, GlassStack3D) */
-  --stack-face: linear-gradient(135deg, rgb(169 186 218 / 0.16), rgb(107 124 152 / 0.06));
-  --stack-fill: linear-gradient(90deg, rgb(107 124 152 / 0.38), rgb(169 186 218 / 0.22));
-  --stack-layer: linear-gradient(90deg, rgb(107 124 152 / 0.3), rgb(169 186 218 / 0.16));
-  --stack-senior: linear-gradient(90deg, rgb(107 124 152 / 0.55), rgb(169 186 218 / 0.35));
-  --stack-edge-strong: rgb(169 186 218 / 0.6);
-  --stack-edge: rgb(169 186 218 / 0.55);
-  --stack-edge-soft: rgb(169 186 218 / 0.3);
-  /* Brand mark: the glowing glass mark on dark, the solid deep-cyan mark on light */
+  --stack-face: linear-gradient(135deg, rgb(127 166 191 / 0.14), rgb(127 166 191 / 0.05));
+  --stack-fill: linear-gradient(90deg, rgb(127 166 191 / 0.32), rgb(127 166 191 / 0.18));
+  --stack-layer: linear-gradient(90deg, rgb(127 166 191 / 0.26), rgb(127 166 191 / 0.14));
+  --stack-senior: linear-gradient(90deg, rgb(127 166 191 / 0.5), rgb(127 166 191 / 0.3));
+  --stack-edge-strong: rgb(127 166 191 / 0.6);
+  --stack-edge: rgb(127 166 191 / 0.55);
+  --stack-edge-soft: rgb(127 166 191 / 0.3);
+  /* Brand mark: the glowing glass mark on dark, the solid navy mark on light */
   --logo-glass: block;
   --logo-solid: none;
-  --logo-solid-color: #a9bada;
+  --logo-solid-color: #c6a66b;
   /* /stress collapse vignette */
   --vignette-rgb: 244 63 94;
   --vignette-pulse: 0.35;
@@ -107,103 +110,139 @@
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-frost: #171413;
-  --color-night: #221e1c;
-  --color-surface: #221e1c;
-  --color-ink: #e9e6e7;
-  --color-muted: #a2a3ab;
-  --color-steel: #a9bada;
-  --color-steel-soft: #7b7f8a;
-  --color-accent: #6b7c98;
-  --color-accent-light: #a9bada;
-  --color-accent-deep: #4a5a75;
-  --color-accent-pale: #dce3ef;
-  --color-gold: #ab978c;
-  --color-gold-hover: #c2b1a7;
-  --color-gold-ink: #171413;
-  --color-indigo: #cdbfb5;
-  --color-ok: #8dbf9a;
-  --color-warn: #d9a066;
-  --color-bad: #d9726e;
-  --color-bad-fg: #e8908b;
-  --color-haze: #e9e6e7;
-  --color-line: rgb(233 230 231 / 0.1);
-  --color-line-hover: rgb(107 124 152 / 0.55);
-  --color-surface-2: rgb(233 230 231 / 0.05);
-  --color-accent-ink: #a9bada;
-  --color-ok-soft: rgb(141 191 154 / 0.12);
-  --color-warn-soft: rgb(217 160 102 / 0.12);
-  --color-bad-soft: rgb(217 114 110 / 0.12);
-  --color-chart-home: #8a9dc0;
-  --color-chart-car: #cdbfb5;
-  --color-chart-grid: rgb(233 230 231 / 0.06);
-  --color-liquid-top: #a9bada;
-  --color-liquid-bottom: #4a5a75;
+  --color-frost: #101c2c;
+  --color-night: #1b2d45;
+  --color-surface: #1b2d45;
+  --color-ink: #f4f1e9;
+  --color-muted: #a7b0bc;
+  --color-steel: #c6a66b;
+  --color-steel-soft: #a7b0bc;
+  --color-accent: #c6a66b;
+  --color-accent-light: #dcc592;
+  --color-accent-deep: #7a5f27;
+  --color-accent-pale: #f3ecdb;
+  --color-gold: #c6a66b;
+  --color-gold-hover: #d4b87f;
+  --color-gold-ink: #101c2c;
+  --color-champagne: #c6a66b;
+  --color-indigo: #c6a66b;
+  --color-info: #7fa6bf;
+  --color-ok: #7ac9a2;
+  --color-warn: #d4b67e;
+  --color-bad: #cd6767;
+  --color-bad-fg: #f0a0a0;
+  --color-haze: #f4f1e9;
+  --color-line: #303b49;
+  --color-line-hover: rgb(198 166 107 / 0.55);
+  --color-surface-2: rgb(244 241 233 / 0.05);
+  --color-accent-ink: #c6a66b;
+  --color-ok-soft: rgb(122 201 162 / 0.12);
+  --color-warn-soft: rgb(212 182 126 / 0.12);
+  --color-bad-soft: rgb(205 103 103 / 0.14);
+  --color-chart-home: #7fa6bf;
+  --color-chart-car: #c6a66b;
+  --color-chart-grid: rgb(244 241 233 / 0.07);
+  --color-liquid-top: #7fa6bf;
+  --color-liquid-bottom: #2e4a6b;
   color: var(--color-ink);
 }
 [data-theme="light"] {
   color-scheme: light;
-  /* RGB triplets behind rgb(var(--x-rgb) / a) in components (added with the dusk palette), set to the
-     light palette: accent #6B7C98, accent-light #4A5A75, gold #AB978C, ok #356B47, warn #8F5316,
-     bad #A8403C, indigo #7A665C. */
-  --accent-rgb: 107 124 152;
-  --accent-light-rgb: 74 90 117;
-  --gold-rgb: 171 151 140;
-  --ok-rgb: 53 107 71;
-  --warn-rgb: 143 83 22;
-  --bad-rgb: 168 64 60;
-  --indigo-rgb: 122 102 92;
-  --haze-rgb: 31 27 26;
-  --glass-rgb: 250 249 249;
-  --frost-rgb: 233 230 231;
-  --glow: 0.45;
-  --shadow-card: 0 1px 2px rgb(31 27 26 / 0.06), 0 8px 24px rgb(31 27 26 / 0.06);
-  --stack-face: linear-gradient(135deg, #eef1f6, #dce3ef);
-  --stack-fill: #dce3ef;
-  --stack-layer: #dce3ef;
-  --stack-senior: linear-gradient(90deg, #c5d0e4, #dce3ef);
-  --stack-edge-strong: #4a5a75;
-  --stack-edge: #4a5a75;
-  --stack-edge-soft: rgb(74 90 117 / 0.55);
+  /* RGB triplets behind rgb(var(--x-rgb) / a) in components, set to the light palette:
+     accent champagne #C6A66B (fills), accent-light deep gold #7A5F27 (text), ok #2F6F55, warn #7A5F27,
+     bad #A94444, indigo (car pool) #9A7B3C, haze Midnight Navy. */
+  --accent-rgb: 198 166 107;
+  --accent-light-rgb: 122 95 39;
+  --gold-rgb: 198 166 107;
+  --champagne-rgb: 122 95 39;
+  --ok-rgb: 47 111 85;
+  --warn-rgb: 122 95 39;
+  --bad-rgb: 169 68 68;
+  --indigo-rgb: 154 123 60;
+  --info-rgb: 82 125 150;
+  --haze-rgb: 16 28 44;
+  --glass-rgb: 255 255 255;
+  --frost-rgb: 244 241 233;
+  --glow: 0.3;
+  --shadow-card: 0 1px 2px rgb(16 28 44 / 0.05), 0 8px 24px rgb(16 28 44 / 0.06);
+  --stack-face: linear-gradient(135deg, #f4f1e9, #e3ebf2);
+  --stack-fill: #e3ebf2;
+  --stack-layer: #e3ebf2;
+  --stack-senior: linear-gradient(90deg, #c9d9e5, #e3ebf2);
+  --stack-edge-strong: #527d96;
+  --stack-edge: #527d96;
+  --stack-edge-soft: rgb(82 125 150 / 0.55);
   --logo-glass: none;
   --logo-solid: block;
-  --logo-solid-color: #4a5a75;
-  --vignette-rgb: 248 113 113;
+  --logo-solid-color: #101c2c;
+  --vignette-rgb: 198 93 93;
   --vignette-pulse: 0.18;
   --vignette-rest: 0.08;
-  --color-frost: #e9e6e7;
-  --color-night: #faf9f9;
-  --color-surface: #faf9f9;
-  --color-ink: #1f1b1a;
-  --color-muted: #5e5653; /* 6.8:1 on surface */
-  --color-steel: #4a5a75; /* 6.6:1 on surface */
-  --color-steel-soft: #7b7f8a;
-  --color-accent: #6b7c98;
-  --color-accent-light: #4a5a75;
-  --color-accent-deep: #4a5a75;
-  --color-accent-pale: #eef1f6;
-  --color-gold: #ab978c; /* fill only; text on it is gold-ink (6.1:1, 7.4:1 on hover) */
-  --color-gold-hover: #b9a79d;
-  --color-gold-ink: #1f1b1a;
-  --color-indigo: #7a665c;
-  --color-ok: #356b47;
-  --color-warn: #8f5316;
-  --color-bad: #a8403c;
-  --color-bad-fg: #a8403c;
-  --color-haze: #1f1b1a;
-  --color-line: #d6d1cf;
-  --color-line-hover: rgb(74 90 117 / 0.35);
-  --color-surface-2: #f0eded;
-  --color-accent-ink: #4a5a75;
-  --color-ok-soft: #ebf0ed;
-  --color-warn-soft: #f4eee8;
-  --color-bad-soft: #f6ecec;
-  --color-chart-home: #5a6b88;
-  --color-chart-car: #8c7466;
-  --color-chart-grid: #dedad8;
-  --color-liquid-top: #a9bada;
-  --color-liquid-bottom: #6b7c98;
+  --color-frost: #f4f1e9;
+  --color-night: #ffffff;
+  --color-surface: #ffffff;
+  --color-ink: #101c2c;
+  --color-muted: #5a6574; /* 6.0:1 on white, 5.4:1 on the page */
+  --color-steel: #7a5f27; /* 6.0:1 on white */
+  --color-steel-soft: #a7b0bc;
+  --color-accent: #c6a66b;
+  --color-accent-light: #7a5f27;
+  --color-accent-deep: #1b2d45;
+  --color-accent-pale: #f3ecdb;
+  --color-gold: #c6a66b; /* fill only; text on it is gold-ink navy (7.5:1) */
+  --color-gold-hover: #b8975a;
+  --color-gold-ink: #101c2c;
+  --color-champagne: #7a5f27;
+  --color-indigo: #7a5f27;
+  --color-info: #527d96;
+  --color-ok: #2f6f55;
+  --color-warn: #7a5f27;
+  --color-bad: #a94444;
+  --color-bad-fg: #a94444;
+  --color-haze: #101c2c;
+  --color-line: #e4e0d4;
+  --color-line-hover: rgb(122 95 39 / 0.4);
+  --color-surface-2: #f4f1e9;
+  --color-accent-ink: #7a5f27;
+  --color-ok-soft: #e8f1ec;
+  --color-warn-soft: #f5eedd;
+  --color-bad-soft: #f6e9e9;
+  --color-chart-home: #527d96;
+  --color-chart-car: #9a7b3c;
+  --color-chart-grid: #e8e4d9;
+  --color-liquid-top: #a7c3d6;
+  --color-liquid-bottom: #527d96;
   color: var(--color-ink);
+}
+
+/* Hero wordmark: a rendered crystal-glass picture with a transparent background. Dark: gold light on the
+   page. Light: the ivory counterpart (same letters, clear crystal with gold edges on ivory), shown at the same
+   size and position, so switching themes does not shift the layout. */
+.wordmark-img img {
+  /* Fade the bottom (the reflection) and the sides (the light streak) so the picture has no hard edge. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 76%, transparent), linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 76%, transparent), linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+
+/* Light hero picture: the page's ivory continues into the picture, edges fade so there is no frame. */
+.hero-ivory img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent), linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent), linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+
+/* Theme switch for pictures: .logo-dark-only shows on dark only, .logo-light-only on light only. */
+.logo-light-only {
+  display: none;
+}
+[data-theme="light"] .logo-light-only {
+  display: block;
+}
+[data-theme="light"] .logo-dark-only {
+  display: none;
 }
 
 html {
@@ -235,7 +274,7 @@ body::before {
 }
 
 ::selection {
-  background: rgb(107 124 152 / 0.45);
+  background: rgb(198 166 107 / 0.35);
   color: var(--color-ink);
 }
 
@@ -243,30 +282,61 @@ body::before {
 @layer components {
 /* ---------------------------------------------------------------- type */
 
-/* Headings use Albert Sans (--font-display); body, labels, buttons, tables and numbers stay in
-   Hanken Grotesk (--font-sans). h1 to h4 pick the display font up here, so card titles that only
-   use font-bold get it too. */
+/* Headings and financial figures use Manrope (--font-display); body, navigation, buttons, labels,
+   forms and secondary text use Inter (--font-sans). Weights: h1 800, h2 750, h3 and h4 700, figures 700,
+   navigation and buttons 600 (set on those components), body 400, secondary text 400 to 500.
+   Large headings get slightly tighter tracking. */
 h1,
 h2,
 h3,
 h4 {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.15;
+}
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-weight: 750;
+  letter-spacing: -0.022em;
+}
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.006em;
 }
 
+/* Hero titles and big headline text. */
 .display {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   line-height: 1.05;
+}
+/* Big financial figures that also use .display: 700 so digits stay easy to scan. */
+.display.num {
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .title {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.012em;
 }
 
-/* Small data labels. Hanken Grotesk has no width axis, so "dense" is a weight and tracking change. */
+/* Financial metric: Manrope 700 with tabular figures (stat cards, balances, prices). */
+.metric {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small data labels: a weight and tracking change on the body font. */
 .dense {
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -278,7 +348,7 @@ h4 {
 
 /* Cyan to pale-cyan gradient for headlines; the darkest stop is 9.8:1 on a card. */
 .text-gradient {
-  background: linear-gradient(100deg, #8a9dc0 0%, #a9bada 55%, #e9e6e7 100%);
+  background: linear-gradient(100deg, #c6a66b 0%, #e3cd9b 55%, #f4f1e9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -286,7 +356,7 @@ h4 {
 
 /* The one gold figure a screen may have (the finder's limit). */
 .text-gold-gradient {
-  background: linear-gradient(100deg, #ab978c 0%, #cdbfb5 100%);
+  background: linear-gradient(100deg, #c6a66b 0%, #e3cd9b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -490,17 +560,6 @@ select option {
 }
 
 /* ---------------------------------------------------------------- landing hero */
-
-/* Dusk to mist wordmark, #8A9DC0 to #E9E6E7. */
-.hero-wordmark {
-  background: linear-gradient(100deg, #8a9dc0 0%, #a9bada 45%, #dce3ef 80%, #e9e6e7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-  filter: drop-shadow(0 6px 28px rgb(var(--accent-rgb) / calc(0.3 * var(--glow))));
-}
 
 /* The only gold glow: a faint halo behind the hero's main button. */
 .gold-halo {
@@ -818,7 +877,7 @@ svg.ghh-layer {
 .ghh-img {
   object-fit: cover;
   user-select: none;
-  /* The photo's navy night sky, pulled toward the warm dusk page so no blue patch shows. */
+  /* The photo's navy night sky, pulled toward the navy page so no blue patch shows. */
   filter: saturate(0.72) sepia(0.14) brightness(0.96);
 }
 
@@ -1582,50 +1641,49 @@ svg.ghh-layer {
 }
 
 /* ---------------------------------------------------------------- light mode: component overrides */
-/* Light is warm-grey glass on a warm-grey page: no glows, a soft warm card shadow, taupe-grey edges, dusk-blue text. */
+/* Light is white cards on an ivory page: no glows, a soft navy-tinted card shadow, warm neutral edges, navy text. */
 [data-theme="light"] body::before {
   background:
-    radial-gradient(60rem 32rem at 50% -12rem, rgb(107 124 152 / 0.12), transparent 70%),
-    radial-gradient(42rem 32rem at calc(100% + 8rem) 30%, rgb(74 90 117 / 0.05), transparent 70%);
+    radial-gradient(60rem 32rem at 50% -12rem, rgb(198 166 107 / 0.12), transparent 70%),
+    radial-gradient(42rem 32rem at calc(100% + 8rem) 30%, rgb(122 95 39 / 0.05), transparent 70%);
 }
-[data-theme="light"] ::selection { background: rgb(107 124 152 / 0.28); color: var(--color-ink); }
+[data-theme="light"] ::selection { background: rgb(198 166 107 / 0.28); color: var(--color-ink); }
 [data-theme="light"] .pane {
-  background: rgb(250 249 249 / 0.85);
+  background: rgb(255 255 255 / 0.85);
   border-color: var(--color-line);
   box-shadow: var(--shadow-card);
 }
 [data-theme="light"] .pane:hover { border-color: var(--color-line-hover); }
 [data-theme="light"] .pane-highlight {
-  background: linear-gradient(180deg, rgb(107 124 152 / 0.1), rgb(107 124 152 / 0.03)), rgb(250 249 249 / 0.9);
-  border-color: rgb(74 90 117 / 0.3);
+  background: linear-gradient(180deg, rgb(198 166 107 / 0.1), rgb(198 166 107 / 0.03)), rgb(255 255 255 / 0.9);
+  border-color: rgb(122 95 39 / 0.3);
 }
-[data-theme="light"] .pane-glow { box-shadow: 0 0 0 1px rgb(74 90 117 / 0.18), 0 12px 32px -14px rgb(74 90 117 / 0.25); }
+[data-theme="light"] .pane-glow { box-shadow: 0 0 0 1px rgb(122 95 39 / 0.18), 0 12px 32px -14px rgb(122 95 39 / 0.25); }
 [data-theme="light"] .pane-flat { border-color: var(--color-line); background: var(--color-surface-2); }
-[data-theme="light"] .btn-gold { color: var(--color-gold-ink); box-shadow: inset 0 1px 0 rgb(250 249 249 / 0.4), 0 6px 16px -10px rgb(122 102 92 / 0.6); }
-[data-theme="light"] .btn-gold:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgb(250 249 249 / 0.5), 0 8px 20px -10px rgb(122 102 92 / 0.7); }
-[data-theme="light"] .btn-accent { color: var(--color-accent-ink); background: var(--color-accent-pale); box-shadow: inset 0 0 0 1px rgb(74 90 117 / 0.45); }
-[data-theme="light"] .btn-accent:hover:not(:disabled) { background: #dce3ef; box-shadow: inset 0 0 0 1px rgb(74 90 117 / 0.7); }
-/* Selected chips and tabs: dusk fill, white text (7.0:1). */
-[data-theme="light"] .fill-accent { color: #ffffff; background: #4a5a75; box-shadow: none; }
-/* The one gold figure: taupe on light. Gold #AB978C is only 2.7:1 as text, so the gradient runs from
-   #77645B (4.5:1 on the page, 5.3:1 on a card) to #5E5653 (5.8:1, 6.8:1). */
-[data-theme="light"] .text-gold-gradient { background-image: linear-gradient(100deg, #77645b 0%, #5e5653 100%); }
-/* Gradient headlines: #4A5A75 to #586885, both at least 4.5:1 on the page and on cards. */
-[data-theme="light"] .text-gradient { background-image: linear-gradient(100deg, #4a5a75 0%, #586885 100%); }
-[data-theme="light"] .hero-wordmark { background-image: linear-gradient(100deg, #4a5a75 0%, #586885 100%); filter: none; }
-[data-theme="light"] .loss-hatch { background-image: repeating-linear-gradient(135deg, rgb(168 64 60 / 0.75) 0 4px, rgb(168 64 60 / 0.18) 4px 8px); }
+[data-theme="light"] .btn-gold { color: var(--color-gold-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 6px 16px -10px rgb(198 166 107 / 0.6); }
+[data-theme="light"] .btn-gold:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 8px 20px -10px rgb(198 166 107 / 0.7); }
+[data-theme="light"] .btn-accent { color: var(--color-accent-ink); background: var(--color-accent-pale); box-shadow: inset 0 0 0 1px rgb(122 95 39 / 0.45); }
+[data-theme="light"] .btn-accent:hover:not(:disabled) { background: #f3ecdb; box-shadow: inset 0 0 0 1px rgb(122 95 39 / 0.7); }
+/* Selected chips and tabs: Deep Blue fill, white text. */
+[data-theme="light"] .fill-accent { color: #ffffff; background: #1b2d45; box-shadow: none; }
+/* The one gold figure: champagne #C6A66B is only 2.2:1 as text on ivory, so on light the gradient
+   runs from #7A5F27 (5.4:1 on the page) to #6B5322. */
+[data-theme="light"] .text-gold-gradient { background-image: linear-gradient(100deg, #7a5f27 0%, #6b5322 100%); }
+/* Gradient headlines: #7A5F27 to #6E5522, both at least 4.5:1 on the page and on cards. */
+[data-theme="light"] .text-gradient { background-image: linear-gradient(100deg, #7a5f27 0%, #6e5522 100%); }
+[data-theme="light"] .loss-hatch { background-image: repeating-linear-gradient(135deg, rgb(169 68 68 / 0.75) 0 4px, rgb(169 68 68 / 0.18) 4px 8px); }
 [data-theme="light"] select option { background: var(--color-surface); color: var(--color-ink); }
-[data-theme="light"] :focus-visible { outline-color: #4a5a75; }
-[data-theme="light"] .gh-range::-webkit-slider-thumb { border-color: var(--color-surface); box-shadow: 0 0 0 4px rgb(107 124 152 / 0.25), 0 2px 6px rgb(31 27 26 / 0.25); }
-[data-theme="light"] .gh-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(74 90 117 / 0.8); }
+[data-theme="light"] :focus-visible { outline-color: #7a5f27; }
+[data-theme="light"] .gh-range::-webkit-slider-thumb { border-color: var(--color-surface); box-shadow: 0 0 0 4px rgb(198 166 107 / 0.25), 0 2px 6px rgb(16 28 44 / 0.25); }
+[data-theme="light"] .gh-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(122 95 39 / 0.8); }
 /* Wallet adapter: warm-white button and modal, dark text. */
-[data-theme="light"] .wallet-adapter-button-trigger { background: var(--color-surface) !important; box-shadow: inset 0 0 0 1px rgb(74 90 117 / 0.45); color: var(--color-ink) !important; }
+[data-theme="light"] .wallet-adapter-button-trigger { background: var(--color-surface) !important; box-shadow: inset 0 0 0 1px rgb(122 95 39 / 0.45); color: var(--color-ink) !important; }
 [data-theme="light"] .wallet-adapter-button-trigger:not([disabled]):hover { background: var(--color-accent-pale) !important; }
-[data-theme="light"] .wallet-adapter-dropdown-list { background: var(--color-surface) !important; border-color: var(--color-line); box-shadow: 0 16px 40px -16px rgb(31 27 26 / 0.25) !important; }
+[data-theme="light"] .wallet-adapter-dropdown-list { background: var(--color-surface) !important; border-color: var(--color-line); box-shadow: 0 16px 40px -16px rgb(16 28 44 / 0.25) !important; }
 [data-theme="light"] .wallet-adapter-dropdown-list-item { color: var(--color-ink) !important; }
 [data-theme="light"] .wallet-adapter-dropdown-list-item:not([disabled]):hover { background-color: var(--color-accent-pale) !important; }
-[data-theme="light"] .wallet-adapter-modal-overlay { background: rgb(31 27 26 / 0.35) !important; }
-[data-theme="light"] .wallet-adapter-modal-wrapper { background: var(--color-surface) !important; border-color: var(--color-line); box-shadow: 0 30px 80px -24px rgb(31 27 26 / 0.35) !important; color: var(--color-ink); }
+[data-theme="light"] .wallet-adapter-modal-overlay { background: rgb(16 28 44 / 0.35) !important; }
+[data-theme="light"] .wallet-adapter-modal-wrapper { background: var(--color-surface) !important; border-color: var(--color-line); box-shadow: 0 30px 80px -24px rgb(16 28 44 / 0.35) !important; color: var(--color-ink); }
 [data-theme="light"] .wallet-adapter-modal-button-close { background: var(--color-surface-2) !important; }
 [data-theme="light"] .wallet-adapter-modal-button-close svg { fill: var(--color-muted); }
 [data-theme="light"] .wallet-adapter-modal-list .wallet-adapter-button { color: var(--color-ink) !important; }
@@ -1654,11 +1712,11 @@ svg.ghh-layer {
 [data-theme="light"] .bg-bad\/\[0\.06\],
 [data-theme="light"] .bg-bad\/\[0\.14\] { background-color: var(--color-bad-soft); }
 
-/* Light: active menu items are dusk-blue text on a pale dusk fill. */
-[data-theme="light"] .nav-active { background: var(--color-accent-pale); color: var(--color-accent-ink); box-shadow: inset 0 0 0 1px rgb(74 90 117 / 0.22); }
-[data-theme="light"] .tab-active { background: #dce3ef; box-shadow: inset 0 0 0 1px rgb(74 90 117 / 0.3); color: var(--color-accent-ink); }
+/* Light: active menu items are deep gold text on a pale champagne fill. */
+[data-theme="light"] .nav-active { background: var(--color-accent-pale); color: var(--color-accent-ink); box-shadow: inset 0 0 0 1px rgb(122 95 39 / 0.22); }
+[data-theme="light"] .tab-active { background: #f3ecdb; box-shadow: inset 0 0 0 1px rgb(122 95 39 / 0.3); color: var(--color-accent-ink); }
 /* Light: the landing picture stays dark, framed as a night window. */
-/* The dark panel is a ::before layer: big rounded corners, a slightly lighter dusk navy, and a soft
+/* The dark panel is a ::before layer: big rounded corners, Deep Teal to Deep Navy, and a soft
    light halo around it (a bright rim plus a glow in the page color) so the dark window melts into the
    light page without blur. A fading mask was tried and read as a grey smudge. The picture, replay
    button and chips sit above this layer. */
@@ -1675,17 +1733,17 @@ html[data-theme="light"] .hero-night::before {
   z-index: -1;
   border-radius: 36px;
   pointer-events: none;
-  background: radial-gradient(120% 90% at 70% 0%, #27365a, #121b33 72%);
+  background: radial-gradient(120% 90% at 70% 0%, #1b2d45, #101c2c 72%);
   box-shadow:
-    0 0 0 1px rgb(250 249 249 / 0.7),
-    0 0 0 7px rgb(250 249 249 / 0.35),
-    0 0 46px 8px rgb(250 249 249 / 0.75),
-    0 40px 80px -40px rgb(31 27 26 / 0.42);
+    0 0 0 1px rgb(244 241 233 / 0.7),
+    0 0 0 7px rgb(244 241 233 / 0.35),
+    0 0 46px 8px rgb(244 241 233 / 0.75),
+    0 40px 80px -40px rgb(16 28 44 / 0.42);
 }
-/* Light: /stress grid icons and tank rims in dusk blue, the hit badge on a pale tint. */
-[data-theme="light"] .gh-loan .gh-loan-body { fill: rgb(107 124 152 / 0.14); stroke: #6b7c98; }
-[data-theme="light"] .gh-loan .gh-loan-wheels { fill: #5a6b88; }
-[data-theme="light"] .gh-tank[data-senior="1"] .gh-tank-rim { stroke: #6b7c98; }
-[data-theme="light"] .gh-fx-badge-hit { color: var(--color-bad); background: var(--color-bad-soft); border-color: rgb(168 64 60 / 0.6); box-shadow: 0 0 10px rgb(168 64 60 / 0.25); }
-[data-theme="light"] .gh-fx-smoke { background: radial-gradient(60% 70% at 30% 0%, rgb(94 86 83 / 0.16), transparent 70%), radial-gradient(50% 60% at 75% 10%, rgb(94 86 83 / 0.12), transparent 70%); background-size: 140% 100%; }
+/* Light: /stress grid icons and tank rims in blue, the hit badge on a pale tint. */
+[data-theme="light"] .gh-loan .gh-loan-body { fill: rgb(198 166 107 / 0.14); stroke: #527d96; }
+[data-theme="light"] .gh-loan .gh-loan-wheels { fill: #527d96; }
+[data-theme="light"] .gh-tank[data-senior="1"] .gh-tank-rim { stroke: #527d96; }
+[data-theme="light"] .gh-fx-badge-hit { color: var(--color-bad); background: var(--color-bad-soft); border-color: rgb(169 68 68 / 0.6); box-shadow: 0 0 10px rgb(169 68 68 / 0.25); }
+[data-theme="light"] .gh-fx-smoke { background: radial-gradient(60% 70% at 30% 0%, rgb(90 101 116 / 0.16), transparent 70%), radial-gradient(50% 60% at 75% 10%, rgb(90 101 116 / 0.12), transparent 70%); background-size: 140% 100%; }
 [data-theme="light"] .gh-fx-cracks path { stroke: rgb(127 29 29 / 0.45); filter: none; }

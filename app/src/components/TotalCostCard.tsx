@@ -12,7 +12,7 @@ import { Row, cx } from "./ui";
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-[12px] border border-haze/[0.08] bg-haze/[0.03] px-4 py-2.5">
-      <h4 className="dense pb-1 pt-1 text-[12.5px] font-semibold uppercase tracking-wider text-muted">{title}</h4>
+      <h4 className="dense pb-1 pt-1 text-[12.5px] uppercase tracking-wider text-muted">{title}</h4>
       <div className="text-[15px]">{children}</div>
     </section>
   );

@@ -28,7 +28,7 @@ export function AppSidebar() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cx(
-                      "flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-[15px] font-medium transition-[background,color,box-shadow]",
+                      "flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-[15px] font-semibold transition-[background,color,box-shadow]",
                       active
                         ? "nav-active bg-[linear-gradient(135deg,rgb(var(--accent-rgb)/calc(0.45*var(--glow))),rgb(var(--accent-rgb)/calc(0.2*var(--glow))))] text-ink shadow-[inset_0_1px_0_rgb(var(--haze-rgb)/0.12),0_0_0_1px_rgb(var(--accent-light-rgb)/calc(0.35*var(--glow))),0_8px_24px_-10px_rgb(var(--accent-rgb)/calc(0.8*var(--glow)))]"
                         : "text-muted hover:bg-haze/[0.05] hover:text-ink",

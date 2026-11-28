@@ -61,7 +61,7 @@ export function Donut({ slices, centerLabel, centerValue, size = 200, tooltip = 
       </PieChart>
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="num text-xl font-extrabold tracking-tight">{centerValue ?? usd(total, { compact: true })}</span>
+        <span className="num metric text-xl tracking-tight">{centerValue ?? usd(total, { compact: true })}</span>
         <span className="text-[12.5px] text-muted">{centerLabel}</span>
       </div>
     </div>

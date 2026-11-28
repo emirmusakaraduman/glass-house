@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Albert_Sans, Hanken_Grotesk } from "next/font/google";
+import { Manrope, Inter } from "next/font/google";
 import "@solana/wallet-adapter-react-ui/styles.css";
 import "./globals.css";
 import { Providers } from "@/components/providers/Providers";
@@ -8,9 +8,9 @@ import { THEME_SCRIPT } from "@/components/providers/ThemeProvider";
 // Root: only html/body, the font and providers. Each route group brings its own chrome:
 // (marketing) has the top nav and footer, (app) has the sidebar, top bar and mobile tab bar.
 
-// Headings: Albert Sans (--font-display). Body and UI: Hanken Grotesk (--font-body). Both are variable fonts.
-const albert = Albert_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-display", display: "swap" });
-const hanken = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
+// Headings and financial figures: Manrope (--font-display). Body and UI: Inter (--font-body). Both are variable fonts.
+const manrope = Manrope({ subsets: ["latin", "latin-ext"], variable: "--font-display", display: "swap" });
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
 
 const DESCRIPTION = "Earn in USDC, borrow in USDC: home and car loans on Solana where every loan is public, no identity is, and we take the first loss.";
 
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // server's "dark" may differ from the client's: suppressHydrationWarning covers that one attribute.
     // translate="no": browser auto-translation wraps text in <font> tags and React crashes when the
     // wallet modal closes; the UI is English on purpose.
-    <html lang="en" translate="no" className={`${albert.variable} ${hanken.variable}`} data-theme="dark" suppressHydrationWarning>
+    <html lang="en" translate="no" className={`${manrope.variable} ${inter.variable}`} data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

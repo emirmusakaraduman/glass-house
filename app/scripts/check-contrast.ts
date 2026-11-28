@@ -47,8 +47,8 @@ const ratio = (a: RGBA, b: RGBA) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-// Glass surfaces as the .pane class draws them (globals.css): dark #221E1C at 70%, light white at 85%.
-const SURFACE = { dark: "rgb(34 30 28 / 0.7)", light: "rgb(255 255 255 / 0.85)" };
+// Glass surfaces as the .pane class draws them (globals.css): dark Deep Blue #1B2D45 at 70%, light white at 85%.
+const SURFACE = { dark: "rgb(27 45 69 / 0.7)", light: "rgb(255 255 255 / 0.85)" };
 
 let failed = 0;
 for (const theme of ["dark", "light"] as const) {
@@ -78,11 +78,11 @@ for (const theme of ["dark", "light"] as const) {
   add("bad-fg on bad-soft", t["bad-fg"], over(parse(t["bad-soft"]), surface));
   add("gold-ink on gold (main button)", t["gold-ink"], parse(t.gold));
   add("gold-ink on gold hover", t["gold-ink"], parse(t["gold-hover"]));
-  // Selected chips (.fill-accent): dark is mist on deep dusk; light overrides with white on #0E7490.
+  // Selected chips (.fill-accent): dark is ivory on deep sage-green; light overrides with white on #2E6A55.
   if (theme === "dark") add("ink on accent-deep (selected chips)", t.ink, parse(t["accent-deep"]));
-  else add("white on #0E7490 (selected chips)", "#ffffff", parse("#0e7490"));
-  // The focus outline is --color-accent in dark (#6B7C98) and #0E7490 in light.
-  add("focus ring on bg, 3:1", theme === "light" ? "#0e7490" : t.accent, bg, 3);
+  else add("white on #1B2D45 (selected chips)", "#ffffff", parse("#1b2d45"));
+  // The focus outline is --color-accent in dark (champagne #C6A66B) and #7A5F27 in light.
+  add("focus ring on bg, 3:1", theme === "light" ? "#7a5f27" : t.accent, bg, 3);
 
   console.log(`\n${theme.toUpperCase()}`);
   for (const [label, r, min] of rows) {

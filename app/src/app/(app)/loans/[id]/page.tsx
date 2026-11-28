@@ -173,7 +173,7 @@ export default function LoanPage() {
             <Pane className="flex flex-col">
               <div className="flex items-center gap-2.5">
                 <IconBadge icon={CircleDollarSign} size="sm" tone="ok" />
-                <h3 className="font-bold">Pay the installment</h3>
+                <h3 className="">Pay the installment</h3>
               </div>
               <p className="mt-2 text-sm text-muted">
                 {usd(loan.installment + loan.lateFeeDue, { cents: true })}
@@ -195,7 +195,7 @@ export default function LoanPage() {
             >
               <div className="flex items-center gap-2.5">
                 <IconBadge icon={Flag} size="sm" tone={crankable ? "bad" : "accent"} />
-                <h3 id="flag-title" className="font-bold">
+                <h3 id="flag-title" className="">
                   Flag a missed payment
                 </h3>
               </div>

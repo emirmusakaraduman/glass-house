@@ -46,7 +46,7 @@ export function Stat({ label, value, hint, tone }: { label: string; value: React
   return (
     <div className="min-w-0">
       <div className="dense text-[13px] text-muted">{label}</div>
-      <div className={cx("num mt-1 text-xl font-bold tracking-tight", tone && TONE_TEXT[tone])}>{value}</div>
+      <div className={cx("num metric mt-1 text-xl tracking-tight", tone && TONE_TEXT[tone])}>{value}</div>
       {hint ? <div className="mt-0.5 text-[13px] text-muted">{hint}</div> : null}
     </div>
   );
@@ -77,7 +77,7 @@ export function KpiCard({
           {icon ? <IconBadge icon={icon} size="sm" /> : null}
           <span className="dense text-[13px] leading-snug text-muted">{label}</span>
         </div>
-        <div className={cx("num mt-2 text-[28px] font-extrabold leading-none tracking-tight", tone && TONE_TEXT[tone])}>{value}</div>
+        <div className={cx("num metric mt-2 text-[28px] leading-none tracking-tight", tone && TONE_TEXT[tone])}>{value}</div>
         {hint ? <div className="mt-2 text-[13px] text-muted">{hint}</div> : null}
       </div>
       {aside ? <div className="shrink-0">{aside}</div> : null}

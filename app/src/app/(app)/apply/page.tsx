@@ -235,7 +235,7 @@ export default function ApplyPage() {
             {step === 1 ? (
               <div className="space-y-6">
                 <section aria-labelledby="down-title">
-                  <h3 id="down-title" className="text-[15px] font-bold">
+                  <h3 id="down-title" className="text-[15px]">
                     Your down payment
                   </h3>
                   <p className="text-[13px] text-muted">
@@ -308,7 +308,7 @@ export default function ApplyPage() {
 
                 <section aria-labelledby="pay-title" className="pane-flat p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 id="pay-title" className="font-bold">
+                    <h3 id="pay-title" className="">
                       You pay at signing
                     </h3>
                     <span className="text-sm text-muted">
@@ -408,7 +408,7 @@ function DetailsStep(p: {
   return (
     <div className="space-y-6">
       <section aria-labelledby="buying-title" className="space-y-4">
-        <h3 id="buying-title" className="text-[15px] font-bold">
+        <h3 id="buying-title" className="text-[15px]">
           What you&apos;re buying
         </h3>
         {p.listing ? (
@@ -460,7 +460,7 @@ function DetailsStep(p: {
       </section>
 
       <section aria-labelledby="income-title" className="space-y-4">
-        <h3 id="income-title" className="text-[15px] font-bold">
+        <h3 id="income-title" className="text-[15px]">
           Your income
         </h3>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -581,7 +581,7 @@ function AffordBar({ dti, pool }: { dti: number; pool: PoolParams }) {
   return (
     <section aria-labelledby="afford-title" className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id="afford-title" className="text-[15px] font-bold">
+        <h3 id="afford-title" className="text-[15px]">
           Can you afford it?
         </h3>
         <span className={cx("num text-sm font-bold", ok ? "text-ok" : "text-warn")}>{finite ? pct(dti, 1) : "No free income"} of free income</span>
@@ -620,7 +620,7 @@ function Timeline() {
   ];
   return (
     <section aria-labelledby="next-title">
-      <h3 id="next-title" className="mb-3 font-bold">
+      <h3 id="next-title" className="mb-3">
         What happens next
       </h3>
       <ol className="space-y-0">
@@ -689,7 +689,7 @@ function LoanSummary({
       )}
 
       <div className="flex items-center justify-between gap-3">
-        <span className="num text-[28px] font-extrabold tracking-tight">{usd(price)}</span>
+        <span className="num metric text-[28px] tracking-tight">{usd(price)}</span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-haze/15 bg-haze/[0.05] px-2.5 py-1 text-[12.5px] font-semibold">
           {type === "house" ? <Home className="h-3.5 w-3.5 text-steel" aria-hidden /> : <Car className="h-3.5 w-3.5 text-steel" aria-hidden />}
           {type === "house" ? "Home loan" : "Car loan"}

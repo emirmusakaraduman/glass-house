@@ -384,7 +384,7 @@ function Limit({ title, value, body, active }: { title: string; value: number; b
         <span className="text-sm font-semibold">{title}</span>
         {active ? <span className="text-[12.5px] font-semibold text-steel">Sets your limit</span> : null}
       </div>
-      <div className="num mt-1 text-xl font-bold">{usd(value)}</div>
+      <div className="num metric mt-1 text-xl">{usd(value)}</div>
       <p className="mt-1 text-[13px] leading-snug text-muted">{body}</p>
     </div>
   );
