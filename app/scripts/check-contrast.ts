@@ -7,7 +7,8 @@ import { join } from "node:path";
 
 type RGBA = [number, number, number, number];
 
-const css = readFileSync(join(__dirname, "../src/app/globals.css"), "utf8");
+// Line endings normalized: a Windows checkout can turn the file into CRLF.
+const css = readFileSync(join(__dirname, "../src/app/globals.css"), "utf8").replace(/\r\n/g, "\n");
 
 function block(selector: string): Record<string, string> {
   // The token block is the one that also sets color-scheme.

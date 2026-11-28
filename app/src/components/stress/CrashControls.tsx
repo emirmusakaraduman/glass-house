@@ -338,10 +338,11 @@ export function ControlStrip({
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpen((o) => !o)}
-                className="ml-auto inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-accent/30 px-3.5 text-[14px] font-semibold text-ink hover:border-accent/60 hover:bg-accent/10"
+                className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-accent/30 text-[14px] font-semibold text-ink hover:border-accent/60 hover:bg-accent/10 min-[420px]:w-auto min-[420px]:px-3.5"
               >
                 {open ? <X className="h-4 w-4" aria-hidden /> : <SlidersHorizontal className="h-4 w-4" aria-hidden />}
-                Settings
+                {/* Icon only below 420px so the run button, month and this fit in 375px. */}
+                <span className="sr-only min-[420px]:not-sr-only">Settings</span>
               </button>
             </div>
             <div id={panelId} hidden={!open} className="max-h-[70vh] space-y-3 overflow-y-auto border-t border-haze/10 p-3">

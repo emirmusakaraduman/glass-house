@@ -2,12 +2,12 @@ import Link from "next/link";
 import { cx } from "../ui";
 import { LogoMark } from "./LogoMark";
 
-// The full logo: GH emblem plus the "GLASS HOUSE" wordmark (GLASS 800, HOUSE 300, uppercase,
-// 0.2em tracking) in Plus Jakarta Sans, the app's own font.
+// The full logo: GH emblem plus the "GLASS HOUSE" wordmark (GLASS 700, HOUSE 300, uppercase,
+// 0.2em tracking) in Albert Sans, the app's heading font.
 
 const SIZES = {
   sm: { mark: 24, text: "text-[12px]", gap: "gap-2" },
-  md: { mark: 36, text: "text-[15px]", gap: "gap-2.5" },
+  md: { mark: 36, text: "text-[13px] sm:text-[15px]", gap: "gap-2.5" },
   lg: { mark: 56, text: "text-[22px]", gap: "gap-3.5" },
 } as const;
 
@@ -32,8 +32,12 @@ export function Logo({
     <>
       <LogoMark size={s.mark} />
       {markOnly ? null : (
-        <span aria-hidden className={cx("whitespace-nowrap uppercase leading-none tracking-[0.2em] text-ink", s.text)}>
-          <span className="font-extrabold">Glass</span>
+        <span
+          aria-hidden
+          className={cx("whitespace-nowrap uppercase leading-none tracking-[0.2em] text-ink", s.text)}
+          style={{ fontFamily: "var(--font-display), ui-sans-serif, system-ui, sans-serif" }}
+        >
+          <span className="font-bold">Glass</span>
           <span className="ml-[0.3em] font-light">House</span>
         </span>
       )}

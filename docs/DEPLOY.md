@@ -1,8 +1,14 @@
 # Devnet deploy rehberi (P12)
 
-Bu dosyadaki deploy komutlarının **hiçbiri çalıştırılmadı** (devnet'e henüz yazılmadı). Zincire yazan adımlar (deploy, mint,
-SOL transferi, havuz kurulumu) CLAUDE.md gereği önce gösterilir, **onay sonrası** çalıştırılır.
-Scriptler varsayılan olarak dry-run'dır; zincire yalnızca `--execute` ile yazar.
+> **Durum (28 Kasım 2026): deploy tamamlandı.** Program `HLKhCx1dFCCH3oTaaQEBEXZ5PShftueTFTEmKVZFyrP2`
+> (`deployments/devnet.json` → `programId`) devnet'te çalışıyor. 27 Kasım'da faiz düzeltmesiyle
+> upgrade edildi: devnet'teki binary yerel build ile aynı (sha256 `2172fb29…5571`, dump ile doğrulandı),
+> ProgramData alanı 800.000 bayt. Mock USDC, 10 cüzdan ve 3 havuz (`house`, `vehicle`, `crisis2008`)
+> kuruldu; `scripts/seed.ts` 13 demo kredi açtı; `scripts/verify-devnet.ts --execute` geçti.
+> Aşağıdaki adımlar kayıt ve yeniden kurulum içindir.
+
+Zincire yazan adımlar (deploy, mint, SOL transferi, havuz kurulumu) CLAUDE.md gereği önce gösterilir,
+**onay sonrası** çalıştırılır. Scriptler varsayılan olarak dry-run'dır; zincire yalnızca `--execute` ile yazar.
 
 ## 0. Önkoşullar (karar/bilgi gerekir)
 
@@ -11,7 +17,8 @@ Scriptler varsayılan olarak dry-run'dır; zincire yalnızca `--execute` ile yaz
    paylaşma ve yedekle (kaybolursa programı güncelleyemezsin).
 2. **Program upgrade alanı (`--max-len`).** Varsayılan deploy yalnızca mevcut boyut kadar alan
    ayırır; daha büyük bir sürüm sonradan YÜKLENEMEZ. Kişi 2'nin 6 gövdesi eklenince program
-   büyüyecek (şu an 689.320 bayt, gövdeler boş). Öneri: `--max-len 1000000`.
+   büyüyecek (ilk deploy sırasında gövdeler boştu; güncel binary 689.656 bayt). Öneri: `--max-len 1000000`;
+gerçekte `--max-len 800000` kullanıldı (≈110 KB güncelleme payı).
 3. **Program ID anahtarı** `target/deploy/glasshouse-keypair.json` yedeklenmiş olmalı
    (`.gitignore`'da, repoya girmez).
 4. **Hangi binary gider:** `npm run build` çıktısı `target/deploy/glasshouse.so`
@@ -70,9 +77,18 @@ yarn deploy:pools --first-loss 10000 --execute
 `deployments/devnet.json` her adımda güncellenir (program, mint, cüzdan adresleri, pool/vault
 adresleri). Gizli anahtarlar yalnızca `.keys/` içindedir.
 
-İlk zarar kasası notu: `fund_loan` kuralı `first_loss_balance ≥ %5 × (outstanding + principal)`.
-Maria örneği (70.000) için en az 3.500; 7M'lik havuz için 350.000. Platform cüzdanına 50.000
-USDC basılır; demo için `--first-loss 10000` yeterli.
+İlk zarar kasası notu. Dokümanlarda üç ayrı rakam geçer, karıştırma:
+
+- **Zincir kuralı (alt sınır):** `fund_loan`, `first_loss_balance ≥ %5 × (outstanding + principal)`
+  ister. Maria örneği (70.000) için en az 3.500; 7M'lik havuz için 350.000.
+- **Devnet demo değeri (geçerli olan): `scripts/seed.ts`.** Ev havuzu **50.000**, araç havuzu
+  **5.000** USDC. Seed yalnızca eksik farkı tamamlar, azaltmaz: havuzlar önce
+  `--first-loss 10000` ile 10.000'le kurulduğu için ev 50.000'e tamamlandı, araç 10.000'de kaldı
+  (5.000 hedefinin üstünde). 13 kredilik seed için %5 kuralını karşılar.
+- **Kurulum başlangıç değeri:** aşağıdaki `--first-loss 10000` yalnızca havuz ilk kurulurken konan
+  yer tutucu miktardır, demo değeri değildir.
+- **Stres modeli (`tests/lib/stressSim.ts`):** ev için 350.000 (7M'lik, 100 kredilik havuzun %5'i),
+  araç için 60.000 (%5). Bu bir model varsayımıdır, devnet'e yatırılan tutar değildir.
 
 ## 4. IDL ve tipleri teslim (zincire yazmaz)
 

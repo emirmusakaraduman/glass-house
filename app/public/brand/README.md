@@ -20,7 +20,7 @@ In the app, draw the logo with code instead of these PNGs wherever it is small:
   dusk glow) for 32 px and wider; `solid` (one color, thick strokes) for 24 px and narrower. Picked by
   size unless you set `variant`.
 - `src/components/brand/Logo.tsx`: emblem plus the "GLASS HOUSE" wordmark (GLASS 800, HOUSE 300,
-  uppercase, 0.2em tracking, Plus Jakarta Sans), sizes `sm` / `md` / `lg`, or `markOnly`.
+  uppercase, 0.2em tracking, Albert Sans), sizes `sm` / `md` / `lg`, or `markOnly`.
 - `src/app/icon.svg`: the `solid` emblem in `#A9BADA` on a `#171413` rounded square (browser tab).
 
 The copies in `pitch-deck/project/assets/` are still the previous (cyan) set.

@@ -23,7 +23,7 @@ export function MarketingNav() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-haze/[0.08] bg-frost/70 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 w-full max-w-[1200px] 2xl:max-w-[1400px] items-center gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-[1200px] 2xl:max-w-[1400px] items-center gap-3 px-4 sm:gap-4 sm:px-8">
         <Logo href="/" onClick={() => setOpen(false)} />
 
         <nav aria-label="Main" className="hidden min-w-0 flex-1 justify-center lg:flex">

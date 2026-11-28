@@ -15,7 +15,10 @@ data and any badge that can be linked to a borrower may still carry indirect-ide
 ancak KVKK/GDPR uyumu **hukuki görüşe bağlıdır**. Tuzlu hash'ler, ödeme davranışı verisi ve
 borçluya bağlanabilecek rozetler dolaylı kimliklendirme riski taşıyabilir.
 
-## 2. Personal data is not written on-chain / Kişisel veri zincire yazılmaz
+## 2. Identity data is not written on-chain / Kimlik verisi zincire yazılmaz
+
+**EN (short).** No identity data on-chain; wallets and amounts are public and pseudonymous.
+**TR (kısa).** Zincirde kimlik verisi yok; cüzdanlar ve tutarlar herkese açık ve takma adlıdır.
 
 **EN.** The program never receives names, physical addresses, listing URLs, VIN/plate numbers or
 deed numbers. Only salted hashes, a value band (house: 50k steps, vehicle: 5k steps) and a
@@ -59,12 +62,23 @@ kredi, yabancı sermaye, KYC/AML, araç rehin sicili ve sigorta ülkeye göre fa
 lisans ya da yerel hukuk danışmanlığı gerektirebilir. Zincirdeki `Defaulted` yalnızca bir durum
 kaydıdır; ihtar ve icra hukuki süreçtir ve lisanslı ortak tarafından yürütülür.
 
-## 5. Türkiye
+## 5. Türkiye / Turkey
 
-**TR.** Türkiye borçlu pazarı değildir: 32 sayılı Karar'ın 17/f maddesi uyarınca Türkiye'de
-yerleşik gerçek kişilerin döviz ya da dövize endeksli kredi kullanması kısıtlıdır. Bu proje
-Türkiye'de bireylere kredi sunmak için tasarlanmamıştır. (Madde numaraları ve kapsam teslimden
-önce hukuki olarak yeniden doğrulanmalıdır.)
+**EN.** Under Article 17(6) and 17/A(6) of Decree No. 32 on the Protection of the Value of
+Turkish Currency (as amended by Decree 2018/11185, in force since 2 May 2018), individuals
+resident in Turkey may not use foreign-currency loans from abroad or domestically; FX-indexed
+loans are also prohibited (Art. 17(7), 17/A(7)). Article 4(g) further restricts setting property
+and vehicle sale prices in foreign currency between residents. GlassHouse is therefore not
+offered to borrowers in Turkey. Checked against the Ministry of Treasury and Finance
+consolidated text; not reviewed by a lawyer.
+
+**TR.** 32 sayılı Türk Parası Kıymetini Koruma Hakkında Karar'ın 17(6) ve 17/A(6) maddeleri
+uyarınca (2018/11185 sayılı Kararla değiştirilmiş hâliyle, 2 Mayıs 2018'den beri yürürlükte)
+Türkiye'de yerleşik gerçek kişiler yurt dışından ya da yurt içinden döviz cinsinden kredi
+kullanamaz; dövize endeksli krediler de yasaktır (m. 17(7), 17/A(7)). 4(g) maddesi ayrıca
+yerleşikler arasında taşınmaz ve araç satış bedelinin yabancı parayla belirlenmesini kısıtlar.
+Bu nedenle GlassHouse Türkiye'deki borçlulara sunulmaz. Hazine ve Maliye Bakanlığı'nın
+birleştirilmiş metniyle karşılaştırılmıştır; bir avukat tarafından incelenmemiştir.
 
 ## 6. Pool shares / Havuz payları
 

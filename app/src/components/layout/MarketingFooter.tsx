@@ -10,7 +10,7 @@ export function MarketingFooter() {
         <div className="max-w-[70ch] space-y-3">
           <Logo href="/" />
           <p>
-            Hackathon demo on Solana devnet with test USDC. A licensed lender would originate real loans; collateral is registered to an SPV. No personal data is written on-chain.
+            Hackathon demo on Solana devnet with test USDC. A licensed lender would originate real loans; collateral is registered to an SPV. No identity data is written on-chain; wallets and amounts are public and pseudonymous.
           </p>
         </div>
         <ResetDemoButton />

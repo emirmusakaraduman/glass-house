@@ -163,7 +163,7 @@ function Scene() {
         {/* USDC coin */}
         <g className="gha-pop" style={t(2.7)}>
           <circle cx="252" cy="86" r="17" fill="var(--color-night)" stroke={CYAN} strokeWidth="2" />
-          <text x="252" y="92" textAnchor="middle" fontSize="17" fontWeight="800" fill={CYAN} fontFamily="var(--font-jakarta), sans-serif">
+          <text x="252" y="92" textAnchor="middle" fontSize="17" fontWeight="800" fill={CYAN} fontFamily="var(--font-display), sans-serif">
             $
           </text>
         </g>
